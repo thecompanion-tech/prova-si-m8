@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 · Da Decisão ao Dado (Padrão Ouro · Arco 1) · the Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var t = null;
+  try { var c = JSON.parse(localStorage.getItem('m8-gold-1-1') || '{}'); t = c && c.theme; } catch (e) {}
+  if (!t) { try { var s = JSON.parse(localStorage.getItem('m8-companion-v1') || '{}'); t = s && s.theme; } catch (e) {} }
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<script defer src="js/m8-ai.js"></script>
+<style>
+:root {
+  --bg: #fbf9f5; --surface: #f3f1ec; --card: #ffffff;
+  --ink: #262522; --ink-2: #4c4944; --muted: #777168;
+  --hair: #dedad2; --hair-2: #c8c2b8;
+  --brand: #0f766e; --brand-soft: rgba(15,118,110,.09);
+  --mat: #4a5387; --mat-soft: rgba(74,83,135,.10); --mat-line: rgba(74,83,135,.28);
+  --ok: #2e7d52; --ok-soft: rgba(46,125,82,.10);
+  --warn: #b8732a; --warn-soft: rgba(184,115,42,.11);
+  --bad: #b84438; --bad-soft: rgba(184,68,56,.10);
+  --ch-bg: #f4f1ea;
+  --shadow: 0 1px 2px rgba(38,37,34,.05), 0 12px 32px -20px rgba(38,37,34,.18);
+  --shadow-lg: 0 2px 6px rgba(38,37,34,.06), 0 24px 56px -24px rgba(38,37,34,.28);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --chrome: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --top: 56px; --foot: 62px;
+}
+html[data-theme="dark"] {
+  --bg: #1d1d1b; --surface: #262522; --card: #2a2926;
+  --ink: #ebe8e2; --ink-2: #c3beb5; --muted: #8d887f;
+  --hair: #3a3835; --hair-2: #4c4943;
+  --brand: #2ea99a; --brand-soft: rgba(46,169,154,.14);
+  --mat: #8f9ae0; --mat-soft: rgba(143,154,224,.14); --mat-line: rgba(143,154,224,.34);
+  --ok: #5db682; --ok-soft: rgba(93,182,130,.14);
+  --warn: #e0a054; --warn-soft: rgba(224,160,84,.15);
+  --bad: #e06e60; --bad-soft: rgba(224,110,96,.15);
+  --ch-bg: #22211e;
+  --shadow: 0 1px 2px rgba(0,0,0,.28), 0 14px 36px -20px rgba(0,0,0,.62);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,.35), 0 28px 64px -24px rgba(0,0,0,.75);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); -webkit-font-smoothing: antialiased;
+  transition: background .35s var(--ease), color .35s var(--ease);
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+html[data-theme="dark"] .col-pill.hot,
+html[data-theme="dark"] .lad-step.now,
+html[data-theme="dark"] .lad-step.dec,
+html[data-theme="dark"] .wb-pill { color: #16171d; }
+.top {
+  position: fixed; inset: 0 0 auto 0; height: var(--top); z-index: 30;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 16px;
+  padding: 0 20px; border-bottom: 1px solid var(--hair);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+.top-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.wordmark { display: inline-flex; align-items: baseline; gap: 5px; text-decoration: none; white-space: nowrap; }
+.wordmark .the {
+  font: 500 13px/1 var(--serif); font-style: italic; color: var(--brand);
+  position: relative; top: -1px; border-bottom: 1.5px solid color-mix(in srgb, var(--brand) 65%, transparent); padding-bottom: 1px;
+}
+.wordmark .companion { font: 400 19px/1 var(--serif); color: var(--brand); letter-spacing: -.015em; }
+.vr { width: 1px; height: 18px; background: var(--hair); flex: none; }
+.crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font: 500 12px/1 var(--chrome); color: var(--muted); white-space: nowrap; overflow: hidden; }
+.crumb b { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; color: var(--mat); }
+.crumb span { overflow: hidden; text-overflow: ellipsis; }
+
+.prog { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.prog button {
+  position: relative; height: 24px; padding: 0 2px; display: grid; place-items: center;
+}
+.prog button::before {
+  content: ""; width: 22px; height: 3px; border-radius: 99px;
+  background: var(--hair-2); transition: width .3s var(--ease), background .25s, transform .25s;
+}
+.prog button.seen::before { background: color-mix(in srgb, var(--mat) 46%, var(--hair-2)); }
+.prog button.cur::before { width: 32px; background: var(--mat); }
+.prog button.ch::before {
+  width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg);
+  background: transparent; border: 1.5px solid var(--hair-2);
+}
+.prog button.ch.cur::before { width: 10px; height: 10px; border-color: var(--mat); background: var(--mat-soft); }
+.prog button.ch.solved::before { border-color: var(--ok); background: var(--ok); }
+.prog button .tt {
+  position: absolute; top: 30px; left: 50%; transform: translateX(-50%) translateY(-4px);
+  padding: 5px 9px; border-radius: 7px; background: var(--ink); color: var(--bg);
+  font: 500 11px/1.2 var(--chrome); white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .16s, transform .16s; z-index: 40;
+}
+.prog button:hover .tt { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.top-r { display: flex; align-items: center; gap: 8px; }
+.count { font: 500 12px/1 var(--mono); color: var(--muted); padding-right: 4px; }
+.count b { color: var(--ink); font-weight: 600; }
+.tbtn {
+  height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--hair);
+  background: var(--card); color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12px/1 var(--chrome); transition: border-color .18s, color .18s, background .18s;
+}
+.tbtn:hover { border-color: var(--hair-2); color: var(--ink); }
+.tbtn.sq { width: 32px; padding: 0; justify-content: center; }
+.tbtn kbd {
+  font: 500 10px/1 var(--mono); color: var(--muted);
+  border: 1px solid var(--hair); border-radius: 4px; padding: 2px 4px;
+}
+
+/* ================= MAIN STAGE SHELL ================= */
+.shell {
+  position: fixed; inset: var(--top) 0 var(--foot) 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 32px; overflow: hidden;
+  transition: background .4s var(--ease);
+}
+.shell.mode-workbench { background: var(--ch-bg); }
+.scene-host {
+  width: 100%; max-width: 1220px; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* ================= 4 ADAPTIVE COMPOSITIONS ================= */
+
+/* 1. EDITORIAL (story opening, clean conceptual turns) */
+.comp-editorial {
+  width: 100%; max-width: 720px;
+  display: flex; flex-direction: column; gap: 22px;
+  animation: riseIn .45s var(--ease);
+}
+.ed-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 11px/1 var(--chrome); letter-spacing: .13em; text-transform: uppercase; color: var(--mat);
+}
+.ed-kicker i { width: 18px; height: 2px; border-radius: 2px; background: var(--mat); }
+.ed-title {
+  font: 400 clamp(28px, 3vw, 38px)/1.16 var(--serif); letter-spacing: -.018em; color: var(--ink);
+}
+.ed-prose {
+  font: 400 17px/1.68 var(--body); color: var(--ink-2);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ed-prose b, .m-prose b, .as-lead b { color: var(--ink); font-weight: 600; }
+
+/* 2. GUIDED-SPLIT (mentor rail on left + persistent live stage on right) */
+.comp-split {
+  width: 100%; height: 100%; max-height: 690px;
+  display: grid; grid-template-columns: minmax(320px, 41%) minmax(0, 59%);
+  gap: 32px; align-items: center;
+}
+.mentor-rail {
+  display: flex; flex-direction: column; gap: 14px;
+  padding-right: 4px;
+  animation: riseIn .38s var(--ease);
+}
+.m-step {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 10.5px/1 var(--chrome); letter-spacing: .13em; text-transform: uppercase; color: var(--mat);
+}
+.m-step .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mat); }
+.m-title {
+  font: 400 clamp(22px, 2.2vw, 29px)/1.2 var(--serif); letter-spacing: -.015em; color: var(--ink);
+}
+.m-prose {
+  font: 400 15.5px/1.66 var(--body); color: var(--ink-2);
+  display: flex; flex-direction: column; gap: 11px;
+}
+.m-callout {
+  margin-top: 2px; padding: 11px 14px; border-radius: 10px;
+  border-left: 3px solid var(--mat); background: var(--mat-soft);
+  font: 400 14px/1.55 var(--body); color: var(--ink);
+}
+.m-hint {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 2px;
+  font: 500 12px/1.4 var(--chrome); color: var(--muted);
+}
+
+.stage-card {
+  height: auto; min-height: 430px; max-height: 630px; width: 100%;
+  background: var(--card); border: 1px solid var(--hair); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+  position: relative;
+}
+.stage-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--hair);
+}
+.stage-hd .lbl {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 11.5px/1 var(--chrome); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.stage-hd .lbl b { color: var(--ink); font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 13px; }
+.stage-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+/* 3. ANNOTATED-STAGE (lead text ABOVE + wide horizontal diagram with anchored callouts) */
+.comp-annotated {
+  width: 100%; max-width: 1140px; height: 100%; max-height: 680px;
+  display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  animation: riseIn .4s var(--ease);
+}
+.as-top {
+  max-width: 820px; margin: 0 auto; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.as-lead { font: 400 16px/1.6 var(--body); color: var(--ink-2); }
+.as-stage {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* 4. WORKBENCH (Challenges & Active Recall) */
+.comp-work {
+  width: 100%; max-width: 1080px; height: 100%; max-height: 680px;
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  animation: riseIn .4s var(--ease);
+}
+.wb-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.wb-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wb-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 99px;
+  background: var(--mat); color: #fff;
+  font: 700 10.5px/1 var(--chrome); letter-spacing: .12em; text-transform: uppercase;
+}
+.wb-pill.recall { background: var(--brand); }
+.wb-obj { font: 500 15.5px/1.4 var(--body); color: var(--ink); }
+.wb-box {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* ================= INLINE INTERACTIVE LINKS & TERMS ================= */
+.term {
+  color: var(--ink); font-weight: 500;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--mat) 65%, transparent);
+  padding-bottom: 1px; cursor: help; transition: background .15s, border-color .15s;
+}
+.term:hover, .term.open { background: var(--mat-soft); border-bottom-style: solid; border-radius: 3px; }
+.sync {
+  color: var(--mat); font-weight: 500; cursor: pointer;
+  background: var(--mat-soft); padding: 1px 5px; border-radius: 5px;
+  transition: background .18s, box-shadow .18s;
+}
+.sync:hover, .sync.lit { box-shadow: inset 0 0 0 1.5px var(--mat); }
+code {
+  font: 500 .88em/1 var(--mono); padding: 2px 6px; border-radius: 5px;
+  background: var(--surface); border: 1px solid var(--hair); color: var(--ink);
+}
+
+/* ================= SCENE VISUAL COMPONENTS ================= */
+
+/* S01: Velo reviews + Ops Slack card */
+.velo-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.vcard {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
+  padding: 15px 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.vcard-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font: 600 11px/1.2 var(--chrome); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.vcard-hd > span:last-child { white-space: nowrap; flex: none; }
+.rating-drop {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 12px/1 var(--mono); color: var(--bad);
+  background: var(--bad-soft); padding: 4px 8px; border-radius: 99px;
+}
+.rev-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 10px; border-radius: 9px; background: var(--surface);
+  font: 400 13px/1.45 var(--body); color: var(--ink-2);
+}
+.rev-stars { flex: none; font: 600 11px/1 var(--mono); color: var(--bad); background: var(--card); border: 1px solid var(--hair); padding: 4px 6px; border-radius: 6px; }
+.rev-item b { color: var(--ink); font-weight: 600; }
+.slack-msg {
+  background: var(--surface); border-left: 3px solid var(--mat); border-radius: 0 10px 10px 0;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.slack-who { font: 600 12.5px/1.2 var(--chrome); color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.slack-who span { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.slack-body { font: 400 13.5px/1.55 var(--body); color: var(--ink-2); }
+.slack-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 500 11.5px/1 var(--mono); color: var(--muted);
+  background: var(--card); border: 1px solid var(--hair); border-radius: 7px; padding: 5px 8px;
+}
+.chip.hi { color: var(--mat); border-color: var(--mat-line); background: var(--mat-soft); }
+
+/* S02 & S03: Velo Database Schema Explorer */
+.q-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-btn {
+  flex: 1; min-width: 190px; text-align: left;
+  padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--hair);
+  background: var(--surface); transition: border-color .2s, background .2s, transform .15s;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.q-btn:hover { border-color: var(--hair-2); }
+.q-btn.on { border-color: var(--mat); background: var(--mat-soft); }
+.q-btn .q-tag { font: 700 10px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; color: var(--mat); }
+.q-btn .q-tx { font: 500 13px/1.35 var(--body); color: var(--ink); }
+
+.schema-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tbl-box {
+  border: 1px solid var(--hair); border-radius: 10px; background: var(--surface);
+  padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
+  transition: opacity .3s var(--ease), border-color .3s;
+}
+.tbl-box.dim { opacity: .42; }
+.tbl-box.lit { border-color: var(--mat-line); background: var(--card); box-shadow: 0 2px 10px -6px var(--mat-line); }
+.tbl-name { font: 600 11.5px/1 var(--mono); color: var(--ink); display: flex; align-items: center; justify-content: space-between; }
+.tbl-name span { font-size: 10px; color: var(--muted); font-weight: 500; }
+.col-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.col-pill {
+  font: 500 10.5px/1.2 var(--mono); padding: 3px 6px; border-radius: 5px;
+  background: var(--card); border: 1px solid var(--hair); color: var(--muted);
+  transition: all .28s var(--ease);
+}
+.col-pill.hot {
+  background: var(--mat); border-color: var(--mat); color: #fff;
+  transform: translateY(-1px); box-shadow: 0 3px 10px -4px var(--mat);
+}
+.col-pill.dim { opacity: .38; }
+
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  padding-top: 10px; border-top: 1px solid var(--hair);
+}
+.stat-k {
+  padding: 9px 12px; border-radius: 9px; background: var(--surface);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.stat-k .v { font: 600 19px/1.1 var(--mono); color: var(--ink); }
+.stat-k .l { font: 500 11.5px/1.3 var(--chrome); color: var(--muted); }
+.stat-k.bad .v { color: var(--bad); }
+.stat-k.ok .v { color: var(--ok); }
+
+/* S04: 4 Human Questions */
+.q4-list { display: flex; flex-direction: column; gap: 9px; }
+.q4-row {
+  display: grid; grid-template-columns: 28px 140px 1fr; gap: 12px; align-items: start;
+  padding: 12px 14px; border-radius: 11px; border: 1px solid var(--hair); background: var(--surface);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.q4-row:hover, .q4-row.lit { border-color: var(--mat); background: var(--card); transform: translateX(3px); }
+.q4-num {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--mat-soft); color: var(--mat);
+  font: 700 12px/1 var(--mono); display: grid; place-items: center;
+}
+.q4-q { font: 600 13px/1.35 var(--chrome); color: var(--ink); padding-top: 3px; }
+.q4-a { font: 400 13.5px/1.48 var(--body); color: var(--ink-2); }
+
+/* S05-S07: Single Order Evolution (#84920) */
+.order-stage { display: flex; flex-direction: column; gap: 16px; }
+.ladder {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.lad-step {
+  padding: 7px 10px; border-radius: 8px; border: 1px solid var(--hair); background: var(--surface);
+  font: 600 11px/1.2 var(--chrome); color: var(--muted); text-align: center;
+  transition: all .28s var(--ease);
+}
+.lad-step.done { border-color: var(--mat-line); color: var(--mat); background: var(--mat-soft); }
+.lad-step.now { border-color: var(--mat); background: var(--mat); color: #fff; }
+.lad-step.dec { border-color: var(--ok); background: var(--ok); color: #fff; }
+
+.raw-hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 28px 16px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--hair-2);
+}
+.raw-num { font: 600 72px/1 var(--mono); color: var(--ink); letter-spacing: -.04em; }
+.ghost-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ghost-tag {
+  font: 500 12px/1 var(--mono); color: var(--muted);
+  padding: 6px 10px; border-radius: 99px; border: 1px dashed var(--hair-2); background: var(--card);
+}
+
+.info-card {
+  border-radius: 14px; border: 1.5px solid var(--mat-line); background: var(--surface);
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.info-top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.info-num { font: 600 42px/1 var(--mono); color: var(--bad); }
+.info-unit { font: 600 18px/1.2 var(--serif); color: var(--ink); }
+.ctx-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ctx-box {
+  background: var(--card); border: 1px solid var(--hair); border-radius: 10px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ctx-box .k { font: 700 10px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; color: var(--mat); }
+.ctx-box .v { font: 600 13.5px/1.3 var(--body); color: var(--ink); }
+.ctx-box .s { font: 400 11.5px/1.3 var(--body); color: var(--muted); }
+.info-note {
+  display: flex; align-items: center; gap: 8px; font: 500 13px/1.45 var(--body); color: var(--warn);
+  background: var(--warn-soft); padding: 9px 12px; border-radius: 9px;
+}
+
+.know-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: stretch; }
+.chart-box {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.chart-hd { display: flex; justify-content: space-between; align-items: center; font: 600 12px/1.2 var(--chrome); color: var(--ink); }
+.chart-hd span { font-family: var(--mono); font-size: 11px; color: var(--bad); }
+.dec-box {
+  background: var(--ok-soft); border: 1.5px solid color-mix(in srgb, var(--ok) 45%, transparent);
+  border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.dec-ey { font: 700 10px/1 var(--chrome); letter-spacing: .12em; text-transform: uppercase; color: var(--ok); }
+.dec-title { font: 600 15px/1.35 var(--body); color: var(--ink); }
+.dec-sub { font: 400 13px/1.48 var(--body); color: var(--ink-2); }
+
+/* S08: HiPPO vs Data-Driven + 3 Pillars */
+.hippo-toggle {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.h-card {
+  padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--hair); background: var(--surface);
+  text-align: left; display: flex; flex-direction: column; gap: 6px; transition: all .2s;
+}
+.h-card.bad.on { border-color: var(--bad); background: var(--bad-soft); }
+.h-card.ok.on { border-color: var(--ok); background: var(--ok-soft); }
+.h-card .ey { font: 700 10px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; }
+.h-card.bad .ey { color: var(--bad); }
+.h-card.ok .ey { color: var(--ok); }
+.h-card .flow { font: 600 13.5px/1.35 var(--body); color: var(--ink); }
+.h-card .desc { font: 400 12.5px/1.45 var(--body); color: var(--ink-2); }
+
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pil {
+  padding: 12px; border-radius: 11px; border: 1px solid var(--hair); background: var(--surface);
+  text-align: left; display: flex; flex-direction: column; gap: 5px; transition: all .2s;
+}
+.pil:hover, .pil.on { border-color: var(--mat); background: var(--card); box-shadow: var(--shadow); }
+.pil b { font: 600 13px/1.2 var(--chrome); color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.pil p { font: 400 12px/1.45 var(--body); color: var(--ink-2); }
+.pil-detail {
+  padding: 11px 14px; border-radius: 10px; background: var(--mat-soft); border: 1px solid var(--mat-line);
+  font: 400 13px/1.5 var(--body); color: var(--ink);
+}
+
+/* S09 & S10: Traceability Chain */
+.chain-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; }
+.ch-node {
+  padding: 13px 12px; border-radius: 12px; border: 1.5px solid var(--hair); background: var(--surface);
+  text-align: left; display: flex; flex-direction: column; gap: 6px;
+  transition: all .22s var(--ease); position: relative;
+}
+.ch-node:hover { border-color: var(--hair-2); transform: translateY(-2px); }
+.ch-node.on { border-color: var(--mat); background: var(--card); box-shadow: var(--shadow); }
+.ch-node .lv { font: 700 9.5px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; color: var(--mat); }
+.ch-node .nm { font: 600 14px/1.2 var(--body); color: var(--ink); }
+.ch-node .ex { font: 400 12px/1.42 var(--body); color: var(--ink-2); }
+.ch-dir {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: 600 11.5px/1 var(--chrome); letter-spacing: .08em; text-transform: uppercase; color: var(--mat);
+}
+.ch-dir.rev { color: var(--ok); }
+
+.anchor-panel {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center;
+  padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--hair);
+}
+.anchor-panel .ap-tx { display: flex; flex-direction: column; gap: 5px; }
+.anchor-panel .ap-k { font: 700 10.5px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; color: var(--mat); }
+.anchor-panel .ap-p { font: 400 13.5px/1.55 var(--body); color: var(--ink-2); }
+.mini-tbl { width: 100%; border-collapse: collapse; font: 500 11.5px/1.3 var(--mono); background: var(--card); border-radius: 8px; overflow: hidden; border: 1px solid var(--hair); }
+.mini-tbl th { text-align: left; padding: 6px 8px; background: var(--surface); color: var(--muted); font-size: 10.5px; border-bottom: 1px solid var(--hair); }
+.mini-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--hair); color: var(--ink-2); }
+.mini-tbl tr:last-child td { border-bottom: 0; }
+.mini-tbl tr.dup td { background: var(--bad-soft); color: var(--bad); }
+.mini-tbl tr.okrow td { background: var(--ok-soft); color: var(--ok); }
+
+.orphan-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.col-tag {
+  font: 500 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 7px; border: 1px solid var(--hair);
+}
+.col-tag.keep { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
+.col-tag.drop { background: var(--surface); color: var(--muted); text-decoration: line-through; opacity: .7; }
+
+/* S11: RM-ODP 5 Viewpoints */
+.odp-stack { display: flex; flex-direction: column; gap: 8px; }
+.odp-row {
+  display: grid; grid-template-columns: 28px 148px 1fr auto; gap: 12px; align-items: center;
+  padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--hair); background: var(--surface);
+  text-align: left; transition: all .2s;
+}
+.odp-row:hover { border-color: var(--hair-2); }
+.odp-row.now { border-color: var(--mat); background: var(--card); box-shadow: var(--shadow); }
+.odp-row.later { opacity: .68; }
+.odp-row.later.on { opacity: 1; border-color: var(--mat-line); background: var(--card); }
+.odp-idx { font: 700 11.5px/1 var(--mono); color: var(--mat); text-align: center; }
+.odp-nm { font: 600 13.5px/1.2 var(--chrome); color: var(--ink); }
+.odp-nm small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.odp-q { font: 400 13px/1.4 var(--body); color: var(--ink-2); }
+.odp-badge {
+  font: 600 10px/1 var(--chrome); letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 99px; white-space: nowrap;
+}
+.odp-badge.active { background: var(--mat-soft); color: var(--mat); }
+.odp-badge.wait { background: var(--card); border: 1px solid var(--hair); color: var(--muted); }
+
+/* C01: Fix 3 Broken Links */
+.c1-chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.c1-slot {
+  padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--bad); background: var(--bad-soft);
+  text-align: left; display: flex; flex-direction: column; gap: 6px; transition: all .22s;
+}
+.c1-slot.sel { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mat) 22%, transparent); border-color: var(--mat); }
+.c1-slot.fixed { border-color: var(--ok); background: var(--ok-soft); }
+.c1-slot .st { display: flex; align-items: center; justify-content: space-between; font: 700 10.5px/1 var(--chrome); letter-spacing: .1em; text-transform: uppercase; }
+.c1-slot .st .tag { color: var(--bad); }
+.c1-slot.fixed .st .tag { color: var(--ok); }
+.c1-slot .val { font: 500 13px/1.45 var(--body); color: var(--ink); }
+
+.c1-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+.c1-opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-btn {
+  text-align: left; padding: 11px 13px; border-radius: 10px;
+  border: 1.5px solid var(--hair); background: var(--surface);
+  font: 400 13.5px/1.45 var(--body); color: var(--ink-2);
+  transition: border-color .18s, background .18s, transform .12s;
+}
+.opt-btn:hover { border-color: var(--mat); background: var(--card); color: var(--ink); }
+.opt-btn.bad { border-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+.opt-btn.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ink); }
+.fb-box {
+  padding: 10px 13px; border-radius: 10px; font: 400 13px/1.5 var(--body);
+  border: 1px solid var(--hair); background: var(--surface); color: var(--ink-2);
+}
+.fb-box.ok { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); color: var(--ink); }
+.fb-box.bad { border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: var(--bad-soft); color: var(--ink); }
+
+/* R01: Active Recall */
+.r1-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+.peer-msg {
+  padding: 13px 15px; border-radius: 12px; background: var(--surface); border: 1px solid var(--hair);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.peer-quote { font: 400 14.5px/1.55 var(--serif); font-style: italic; color: var(--ink); }
+.rc-area {
+  width: 100%; min-height: 108px; resize: none; padding: 12px 14px; border-radius: 11px;
+  border: 1.5px solid var(--hair-2); background: var(--bg); color: var(--ink);
+  font: 400 14.5px/1.55 var(--body); outline: none; transition: border-color .18s, box-shadow .18s;
+}
+.rc-area:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.rc-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-prim {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 10px;
+  background: var(--brand); color: #fff; font: 600 13px/1 var(--chrome);
+  transition: transform .15s, opacity .15s;
+}
+.btn-prim:hover { transform: translateY(-1px); }
+.btn-prim:disabled { opacity: .45; cursor: default; transform: none; }
+.btn-sec {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 9px;
+  border: 1px solid var(--hair-2); background: var(--card); color: var(--ink-2); font: 500 12.5px/1 var(--chrome);
+}
+.btn-sec:hover { color: var(--ink); border-color: var(--ink-2); }
+.rc-res { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+.rub-list { display: flex; flex-direction: column; gap: 6px; }
+.rub-item {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--hair); font: 400 13px/1.45 var(--body); color: var(--ink-2);
+}
+.rub-item input { margin-top: 3px; accent-color: var(--ok); }
+.rev-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--surface);
+  font: 600 13px/1.2 var(--mono);
+}
+.rev-bar .big-bad { color: var(--bad); }
+.rev-bar .big-ok { color: var(--ok); }
+
+/* ================= BOTTOM BAR (SLIM NAVIGATION ONLY) ================= */
+.foot {
+  position: fixed; inset: auto 0 0 0; height: var(--foot); z-index: 30;
+  border-top: 1px solid var(--hair);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 24px;
+}
+.foot-l { display: flex; align-items: center; gap: 10px; }
+.foot-c { font: 500 12px/1 var(--chrome); color: var(--muted); text-align: center; }
+.foot-r { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.nav-back {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 9px;
+  font: 500 13px/1 var(--chrome); color: var(--muted); transition: color .15s, background .15s;
+}
+.nav-back:hover { color: var(--ink); background: var(--surface); }
+.nav-skip {
+  display: none; align-items: center; gap: 5px; font: 500 12.5px/1 var(--chrome); color: var(--muted);
+  padding: 7px 10px; border-radius: 8px;
+}
+.nav-skip.show { display: inline-flex; }
+.nav-skip:hover { color: var(--ink); background: var(--surface); }
+.nav-next {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 18px; border-radius: 11px;
+  background: var(--ink); color: var(--bg);
+  font: 600 13.5px/1 var(--chrome);
+  box-shadow: 0 2px 8px rgba(38,37,34,.14);
+  transition: transform .15s, opacity .18s, background .2s;
+}
+.nav-next:hover:not(:disabled) { transform: translateY(-1px); }
+.nav-next:disabled { opacity: .38; cursor: not-allowed; }
+.nav-next kbd {
+  font: 500 11px/1 var(--mono); opacity: .7;
+  border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px;
+}
+
+/* ================= TOOLTIP & HELP OVERLAY ================= */
+.tip {
+  position: fixed; z-index: 80; max-width: 310px; padding: 11px 13px; border-radius: 11px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--hair-2); box-shadow: var(--shadow-lg);
+  pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
+}
+.tip.on { opacity: 1; transform: none; pointer-events: auto; }
+.tip .tl { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.tip .pt { font: 600 13px/1.2 var(--chrome); color: var(--ink); }
+.tip .en { font: 500 11px/1.2 var(--mono); color: var(--mat); }
+.tip .df { font: 400 12.5px/1.5 var(--body); color: var(--ink-2); }
+
+.ov {
+  position: fixed; inset: 0; z-index: 70; background: rgba(20,19,17,.45);
+  backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.ov.show { opacity: 1; pointer-events: auto; }
+.modal {
+  width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--hair);
+  border-radius: 16px; box-shadow: var(--shadow-lg); padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.modal-hd { display: flex; align-items: center; justify-content: space-between; }
+.modal-hd h2 { font: 400 21px/1.2 var(--serif); color: var(--ink); }
+.krow { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--hair); font: 400 13.5px/1.3 var(--body); color: var(--ink-2); }
+.krow:last-child { border-bottom: 0; }
+.krow kbd { font: 500 11px/1 var(--mono); padding: 3px 6px; border-radius: 5px; border: 1px solid var(--hair-2); background: var(--surface); color: var(--ink); }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ================= RESPONSIVE (MOBILE) ================= */
+@media (max-width: 960px) {
+  html, body { overflow: auto; height: auto; min-height: 100%; }
+  .top { padding: 0 12px; gap: 8px; }
+  .crumb, .prog, .tbtn kbd, .tbtn .lbl { display: none; }
+  .shell { position: static; padding: calc(var(--top) + 18px) 16px calc(var(--foot) + 24px); min-height: 100vh; align-items: flex-start; }
+  .scene-host, .comp-split, .comp-annotated, .comp-work { height: auto; max-height: none; }
+  .comp-split { grid-template-columns: 1fr; gap: 18px; }
+  .stage-card { max-height: none; }
+  .velo-grid, .schema-grid, .ctx-tags, .know-grid, .hippo-toggle, .pillars, .chain-row, .anchor-panel, .c1-chain, .c1-grid, .r1-grid { grid-template-columns: 1fr; }
+  .q4-row { grid-template-columns: 28px 1fr; }
+  .q4-a { grid-column: 1 / -1; }
+  .odp-row { grid-template-columns: 24px 1fr; }
+  .odp-q, .odp-badge { grid-column: 2; }
+  .foot { padding: 0 14px; }
+  .foot-c { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" role="banner">
+  <div class="top-l">
+    <a class="wordmark" href="index.html" title="Voltar à trilha"><span class="the" aria-hidden="true">the</span><span class="companion" aria-hidden="true">Companion</span><span class="sr">The Companion</span></a>
+    <span class="vr"></span>
+    <div class="crumb"><b id="crumbArc">Arco 1</b><span id="crumbTitle">Da Decisão ao Dado</span></div>
+  </div>
+  <nav class="prog" id="prog" aria-label="Progresso do Arco 1"></nav>
+  <div class="top-r">
+    <div class="count" id="count"><b>01</b> / 13</div>
+    <span id="aiSlot" style="display:contents"></span>
+    <button type="button" class="tbtn sq" id="btnTheme" title="Alternar tema (T)" aria-label="Alternar tema"></button>
+    <button type="button" class="tbtn sq" id="btnHelp" title="Atalhos (?)" aria-label="Atalhos de teclado">?</button>
+  </div>
+</header>
+
+<main class="shell" id="shell">
+  <div class="scene-host" id="host" aria-live="polite"></div>
+</main>
+
+<footer class="foot" role="contentinfo">
+  <div class="foot-l">
+    <button type="button" class="nav-back" id="btnBack"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Voltar</button>
+  </div>
+  <div class="foot-c" id="footHint">Use Enter ou as setas do teclado para avançar no seu ritmo</div>
+  <div class="foot-r">
+    <button type="button" class="nav-skip" id="btnSkip">Pular desafio <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="nav-next" id="btnNext"><span id="nextLbl">Continuar</span><kbd>↵</kbd></button>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip">
+  <div class="tl"><span class="pt"></span><span class="en"></span></div>
+  <div class="df"></div>
+</div>
+
+<div class="ov" id="ovHelp" role="dialog" aria-modal="true" aria-label="Atalhos de teclado">
+  <div class="modal">
+    <div class="modal-hd">
+      <h2>Atalhos de teclado</h2>
+      <button type="button" class="tbtn sq" id="closeHelp" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div>
+      <div class="krow"><span>Próximo passo</span><span><kbd>Enter</kbd> <kbd>→</kbd></span></div>
+      <div class="krow"><span>Passo anterior</span><kbd>←</kbd></div>
+      <div class="krow"><span>Perguntar ao tutor de IA</span><kbd>A</kbd></div>
+      <div class="krow"><span>Alternar tema claro / escuro</span><kbd>T</kbd></div>
+      <div class="krow"><span>Fechar painel</span><kbd>Esc</kbd></div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ================= UTILITIES & ICONS ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const IC = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+  alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/>',
+  db: '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowL: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 4.5"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5l1.2 2.3 2.3 1.2-2.3 1.2L12 15.5l-1.2-2.3L8.5 12l2.3-1.2z"/>',
+};
+const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ================= UNIVERSAL GLOSSARY (ZERO UNDEFINED TERMS) ================= */
+const TERMS = {
+  lgpd: ['LGPD', 'Lei Geral de Proteção de Dados', 'Lei brasileira que exige base legal, finalidade clara e proteção para qualquer dado que identifique uma pessoa (como CPF, nome ou endereço).'],
+  dado: ['Dado', 'Data', 'Registro bruto e isolado (como o número 14). Sem contexto de unidade, sujeito e momento, ainda não diz nada acionável.'],
+  info: ['Informação', 'Information', 'Dado acrescido de contexto (o quê, de quem, em que unidade e quando), permitindo leitura com sentido.'],
+  conhecimento: ['Conhecimento', 'Knowledge', 'Informação cruzada com histórico, comparação ou regra de negócio, revelando um padrão que orienta uma escolha.'],
+  sla: ['SLA', 'Service Level Agreement', 'Acordo de nível de serviço: o limite combinado para uma operação (por exemplo, manter atrasos abaixo de 5% dos pedidos).'],
+  hippo: ['HiPPO', 'Highest Paid Person’s Opinion', 'Apelido para decisões guiadas pela opinião de quem tem o cargo mais alto na sala, usando dados apenas para confirmar o que já foi decidido.'],
+  ddo: ['Organização orientada a dados', 'Data-Driven Organization', 'Empresa em que decisões recorrentes são guiadas por evidências confiáveis, apoiadas por cultura, governança e tecnologia.'],
+  owner: ['Data Owner', 'Dono do dado', 'Líder de negócio responsável pelas regras, finalidade e autorizações de uso de um conjunto de dados.'],
+  steward: ['Data Steward', 'Guardião de qualidade', 'Quem acompanha qualidade, definições e padronização dos dados no dia a dia.'],
+  custodian: ['Data Custodian', 'Custodiante técnico', 'Equipe técnica que opera armazenamento, segurança, backups e controle de acesso na infraestrutura.'],
+  kpi: ['KPI', 'Key Performance Indicator', 'Indicador-chave de desempenho completo: precisa ter fórmula clara, unidade de medida e periodicidade (não apenas o nome de uma coluna).'],
+  grao: ['Grão', 'Grain', 'A frase exata que define o que uma única linha da tabela representa (por exemplo: 1 linha por pedido entregue).'],
+  rmodp: ['RM-ODP', 'ISO/IEC 10746', 'Modelo de referência que separa o desenho de um sistema em 5 pontos de vista (Empresarial, Informacional, Computacional, Engenharia e Tecnologia).'],
+  join: ['JOIN', 'Junção de tabelas', 'Operação em SQL que combina linhas de duas tabelas por uma chave comum. Se uma tabela tem vários itens por pedido, o JOIN multiplica as linhas do pedido.'],
+  output: ['Output vs. Outcome', 'Entrega vs. Resultado', 'Output é uma entrega técnica (ex.: migrar tabelas); outcome é o impacto real no negócio (ex.: reduzir atrasos).'],
+};
+const T = (key, label) => `<span class="term" tabindex="0" data-term="${key}">${label}</span>`;
+const S = (key, label) => `<span class="sync" data-sync="${key}">${label}</span>`;
+
+/* ================= STATE ================= */
+const STORE = 'm8-gold-1-1';
+const state = { cur: 0, seen: 0, solved: [], theme: document.documentElement.getAttribute('data-theme') };
+try { Object.assign(state, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
+if (!Array.isArray(state.solved)) state.solved = [];
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+/* ================= VELO SCHEMA DATA (SHARED S02/S03) ================= */
+const VELO_TABLES = [
+  { name: 'pedidos', rows: '99.433', cols: ['order_id', 'customer_id', 'order_status', 'purchased_at', 'estimated_at', 'delivered_at'] },
+  { name: 'itens_pedido', rows: '112.650', cols: ['order_id', 'item_seq', 'product_id', 'seller_id', 'price', 'freight_value'] },
+  { name: 'vendedores', rows: '3.095', cols: ['seller_id', 'seller_city', 'seller_state', 'cnpj', 'cep_prefix'] },
+  { name: 'clientes', rows: '99.433', cols: ['customer_id', 'cpf', 'nome', 'customer_city', 'customer_state'] },
+  { name: 'pagamentos', rows: '103.886', cols: ['order_id', 'payment_type', 'installments', 'payment_value'] },
+  { name: 'avaliacoes', rows: '99.224', cols: ['review_id', 'order_id', 'review_score', 'comment_title', 'created_at'] },
+];
+const Q_LENSES = {
+  ops: {
+    tag: 'Pergunta 1 · Operações',
+    text: 'Quais vendedores e estados mais entregam depois do prazo prometido?',
+    hot: ['seller_id', 'delivered_at', 'estimated_at', 'customer_state'],
+    count: 4,
+    note: 'Das 120 colunas do banco, apenas 4 entram na conta agora. As outras 116 ficam em espera.',
+  },
+  fin: {
+    tag: 'Pergunta 2 · Financeiro',
+    text: 'Qual meio de pagamento e faixa de parcelas concentra mais pedidos cancelados?',
+    hot: ['payment_type', 'installments', 'order_status'],
+    count: 3,
+    note: 'Mudou a decisão, mudaram as colunas úteis. As 4 de logística apagaram e 3 de pagamento acenderam.',
+  },
+};
+
+/* ================= SCENE DEFINITIONS (100% NEON SCRIPT — MALAN x 3B1B) ================= */
+const SCENES = [
+  /* 01 · EDITORIAL OPENING */
+  {
+    id: 's01', comp: 'editorial', title: 'O problema no Velo',
+    kicker: 'Arco 1 · Começando pelo mundo real',
+    heading: 'Antes de abrir qualquer banco, olhe para o que quebrou.',
+    hint: 'Enter avança para o momento em que você recebe acesso ao banco de dados',
+    narr: `Imagina que você acabou de entrar no time de dados do <b>Velo</b>, um marketplace brasileiro que entrega milhares de pedidos por semana. Nas últimas seis semanas, a nota média dos clientes caiu de 4,6 para 3,8 estrelas, e quase toda reclamação repete a mesma história: produtos comprados com prazo de cinco dias chegando duas semanas depois.`,
+    narr2: `Na segunda-feira às nove da manhã, a diretora de operações vai precisar decidir quais vendedores pausar e em quais rotas trocar de transportadora. É essa decisão que justifica o nosso trabalho.`,
+    render(host) {
+      host.innerHTML = `<div class="comp-editorial">
+        <div class="ed-kicker"><i></i>${this.kicker}</div>
+        <h1 class="ed-title">${this.heading}</h1>
+        <div class="ed-prose"><p>${this.narr}</p><p>${this.narr2}</p></div>
+        <div class="velo-grid">
+          <div class="vcard">
+            <div class="vcard-hd"><span>Últimas avaliações · Velo</span><span class="rating-drop">4,6 → 3,8 ★</span></div>
+            <div class="rev-item"><span class="rev-stars">1 ★</span><div><b>Pedido #84920 · Campinas, SP</b><br>Prazo era 5 dias, chegou com <b>14 dias de atraso</b>. Não compro de novo.</div></div>
+            <div class="rev-item"><span class="rev-stars">1 ★</span><div><b>Pedido #85104 · Recife, PE</b><br>Ficou 11 dias parado sem atualização depois da postagem.</div></div>
+            <div class="rev-item"><span class="rev-stars">1 ★</span><div><b>Pedido #85319 · Curitiba, PR</b><br>Presente de aniversário chegou 9 dias depois da data.</div></div>
+          </div>
+          <div class="vcard" style="justify-content:space-between">
+            <div class="vcard-hd"><span>Mensagem interna · Operações</span><span>sexta, 16:40</span></div>
+            <div class="slack-msg">
+              <div class="slack-who">Marina Costa <span>Diretora de Operações</span></div>
+              <div class="slack-body">“Na segunda às 9h eu preciso fechar duas coisas: quais vendedores vamos pausar por reincidência de atraso e quais rotas precisam trocar de transportadora. A engenharia já liberou o banco para você.”</div>
+            </div>
+            <div class="slack-meta">
+              <span class="chip hi">~100 mil pedidos</span>
+              <span class="chip">3.095 vendedores</span>
+              <span class="chip">Decisão toda segunda</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    },
+  },
+
+  /* 02 · GUIDED-SPLIT: THE IMPULSE */
+  {
+    id: 's02', comp: 'split', family: 'schema', title: 'O impulso de abrir tudo',
+    stepLabel: 'Cena 02 · A armadilha do primeiro dia',
+    heading: 'Quando o banco abre, o impulso errado é sair fazendo gráficos.',
+    hint: 'Repare no banco ao lado: 6 tabelas visíveis, dezenas de colunas e nenhuma decisão conectada',
+    prose: [
+      `Para você investigar esses atrasos, a equipe de engenharia libera o acesso ao banco de dados do Velo. Ao abrir o esquema ao lado, você encontra nove tabelas interligadas e mais de <b>120 colunas</b>: peso de embalagem, CEP de origem, número de parcelas, horário de aprovação do cartão, categoria do produto.`,
+      `O impulso mais natural no primeiro dia é sair explorando tudo. Você conta linhas, testa correlações e monta vinte gráficos bonitos antes de conversar direito com a Marina.`,
+      `Na sexta-feira à tarde, você sabe descrever todas as 120 colunas de cor, mas ainda não conseguiu responder o que ela precisa decidir na segunda de manhã.`,
+    ],
+    callout: `Explorar dados sem uma decisão clara na frente gera movimento, não resposta.`,
+    renderStage(body, hd) {
+      hd.innerHTML = `<span class="lbl">${ic('db')}<b>Banco do Velo</b> · visão sem filtro</span><span class="chip">9 tabelas · 120 colunas</span>`;
+      body.innerHTML = `
+        <div class="schema-grid">${VELO_TABLES.map(t => `
+          <div class="tbl-box">
+            <div class="tbl-name">${t.name}<span>${t.rows}</span></div>
+            <div class="col-list">${t.cols.map(c => `<span class="col-pill">${c}</span>`).join('')}</div>
+          </div>`).join('')}
+        </div>
+        <div class="stat-strip">
+          <div class="stat-k"><span class="v">120</span><span class="l">colunas exploradas</span></div>
+          <div class="stat-k"><span class="v">20</span><span class="l">gráficos montados</span></div>
+          <div class="stat-k bad"><span class="v">0</span><span class="l">decisões apoiadas</span></div>
+        </div>`;
+    },
+  },
+
+  /* 03 · GUIDED-SPLIT: THE INVERSION (INTERACTIVE LENS ON SAME SCHEMA) */
+  {
+    id: 's03', comp: 'split', family: 'schema', title: 'Começando pela decisão',
+    stepLabel: 'Cena 03 · Invertendo a ordem',
+    heading: 'A pergunta de negócio decide o que é sinal e o que é ruído.',
+    hint: 'Experimente alternar entre as duas perguntas no topo do palco para ver as colunas reagirem',
+    prose: [
+      `Agora faça o caminho inverso. Em vez de começar pelo banco, coloque a pergunta da Marina na frente: <i>quais vendedores e estados mais entregam depois do prazo prometido?</i>`,
+      `Olhe para o mesmo banco do Velo ao lado. De repente, quase tudo pode esperar: das 120 colunas, apenas quatro interessam agora (${S('hot', 'destacadas no esquema')}).`,
+      `Clique na segunda pergunta no palco, a do time financeiro, e observe o que acontece. As colunas de entrega apagam e outras três acendem. Isso mostra uma ideia central: <b>a relevância não mora dentro do dado, ela nasce da decisão que você quer tomar.</b>`,
+    ],
+    renderStage(body, hd) {
+      let active = 'ops';
+      function paint() {
+        const L = Q_LENSES[active];
+        hd.innerHTML = `<span class="lbl">${ic('target')}<b>Banco do Velo</b> · filtrado pela pergunta</span><span class="chip hi">${L.count} de 120 colunas ativas</span>`;
+        body.innerHTML = `
+          <div class="q-switch">
+            ${Object.entries(Q_LENSES).map(([k, q]) => `
+              <button type="button" class="q-btn ${k === active ? 'on' : ''}" data-q="${k}">
+                <span class="q-tag">${q.tag}</span>
+                <span class="q-tx">${q.text}</span>
+              </button>`).join('')}
+          </div>
+          <div class="schema-grid">${VELO_TABLES.map(t => {
+            const hasHot = t.cols.some(c => L.hot.includes(c));
+            return `<div class="tbl-box ${hasHot ? 'lit' : 'dim'}">
+              <div class="tbl-name">${t.name}<span>${t.rows}</span></div>
+              <div class="col-list">${t.cols.map(c => `<span class="col-pill ${L.hot.includes(c) ? 'hot' : 'dim'}">${c}</span>`).join('')}</div>
+            </div>`;
+          }).join('')}
+          </div>
+          <div class="m-callout" style="margin-top:0">${L.note}</div>`;
+        $$('.q-btn', body).forEach(b => b.addEventListener('click', () => { active = b.dataset.q; paint(); }));
+      }
+      paint();
+    },
+  },
+
+  /* 04 · GUIDED-SPLIT: 4 HUMAN QUESTIONS BEFORE SQL */
+  {
+    id: 's04', comp: 'split', title: 'Quatro perguntas antes do SQL',
+    stepLabel: 'Cena 04 · Alinhando o contexto humano',
+    heading: 'Antes de escrever uma consulta, alinhe quatro respostas com o negócio.',
+    hint: 'Passe o mouse nas linhas à direita ou nos termos sublinhados para ver os detalhes',
+    prose: [
+      `Se a decisão vem antes da tabela, o seu primeiro passo no Velo não é abrir o editor de consultas, e sim sentar quinze minutos com a Marina para fechar quatro definições humanas.`,
+      `Parece burocracia à primeira vista, mas pular qualquer uma delas cobra caro depois. Se você não perguntar quais regras não podem ser quebradas, por exemplo, pode acabar expondo o CPF e o endereço exato dos clientes num painel de logística, violando a ${T('lgpd', 'LGPD')}.`,
+      `Repare no quadro ao lado como cada uma das quatro perguntas amarra uma ponta real do projeto do Velo.`,
+    ],
+    renderStage(body, hd) {
+      hd.innerHTML = `<span class="lbl">${ic('users')}<b>Briefing de decisão</b> · Velo Operações</span><span class="chip">Antes da 1ª consulta</span>`;
+      const rows = [
+        ['1', 'Quem decide?', 'A diretora de operações (visão nacional) e os gerentes regionais de logística (cada um no seu estado).'],
+        ['2', 'Qual decisão e cadência?', 'Pausar vendedores reincidentes e renegociar rotas com transportadoras, em reunião fixa toda segunda-feira.'],
+        ['3', 'Qual processo gera os fatos?', 'Pedido aprovado no checkout → vendedor despacha → transportadora registra entrega → cliente avalia.'],
+        ['4', 'Quais regras não podem quebrar?', `Pela ${T('lgpd', 'LGPD')}, CPF, nome e endereço exato do cliente ficam fora do painel; cada gerente regional vê só o próprio estado.`],
+      ];
+      body.innerHTML = `<div class="q4-list">${rows.map(([n, q, a]) => `
+        <div class="q4-row">
+          <div class="q4-num">${n}</div>
+          <div class="q4-q">${q}</div>
+          <div class="q4-a">${a}</div>
+        </div>`).join('')}</div>`;
+    },
+  },
+
+  /* 05 · GUIDED-SPLIT: ZOOM INTO ORDER #84920 — DATA */
+  {
+    id: 's05', comp: 'split', family: 'order', title: 'O número sozinho: Dado',
+    stepLabel: 'Cena 05 · Sob o capô de um único pedido',
+    heading: 'Um valor solto na tabela ainda não te diz nada.',
+    hint: 'Acompanhe o mesmo valor evoluindo nas próximas três cenas',
+    prose: [
+      `Com as quatro perguntas alinhadas, vamos abrir o capô do banco do Velo e acompanhar um único registro de perto, para enxergar exatamente como um número bruto se transforma em ação.`,
+      `Olhe para o que aparece ao lado: o número <b>14</b>. Isolado assim, sem etiqueta e sem unidade, você não consegue saber se são 14 reais de frete, 14 caixas em estoque ou 14 dias de espera.`,
+      `Na engenharia de dados, esse registro bruto e sem contexto tem um nome simples: ${T('dado', 'dado')}. Ele é a matéria-prima, mas sozinho não permite nenhuma leitura confiável.`,
+    ],
+    renderStage(body, hd) {
+      hd.innerHTML = `<span class="lbl">${ic('db')}<b>Escada de valor</b> · Pedido #84920</span><span class="chip">Degrau 1 de 4</span>`;
+      body.innerHTML = `<div class="order-stage">
+        <div class="ladder">
+          <div class="lad-step now">1. Dado</div>
+          <div class="lad-step">2. Informação</div>
+          <div class="lad-step">3. Conhecimento</div>
+          <div class="lad-step">4. Decisão</div>
+        </div>
+        <div class="raw-hero">
+          <div class="raw-num">14</div>
+          <div class="ghost-row">
+            <span class="ghost-tag">R$ 14 de frete?</span>
+            <span class="ghost-tag">14 unidades?</span>
+            <span class="ghost-tag">14 dias?</span>
+            <span class="ghost-tag">ID do vendedor?</span>
+          </div>
+        </div>
+      </div>`;
+    },
+  },
+
+  /* 06 · GUIDED-SPLIT: INFORMATION */
+  {
+    id: 's06', comp: 'split', family: 'order', title: 'Com contexto: Informação',
+    stepLabel: 'Cena 06 · Devolvendo o contexto',
+    heading: 'Quando o número ganha unidade, dono e momento, vira informação.',
+    hint: 'Repare que o mesmo número 14 agora pode ser lido, mas ainda não basta para agir',
+    prose: [
+      `Agora devolva ao número 14 as três peças de contexto que estavam faltando: a <b>unidade</b> (dias de atraso), o <b>sujeito</b> (pedido #84920, vendido pela Loja Sul) e o <b>momento</b> (entregue em 12 de novembro).`,
+      `Pronto: aquele dado solto virou ${T('info', 'informação')}. Agora qualquer pessoa na sala lê o cartão ao lado e entende o que aconteceu.`,
+      `Só que faça uma pausa honesta: saber que <i>um único pedido</i> da Loja Sul atrasou 14 dias já justifica pausar o vendedor? Ainda não. Pode ter sido uma estrada interditada por chuva naquela semana.`,
+    ],
+    renderStage(body, hd) {
+      hd.innerHTML = `<span class="lbl">${ic('db')}<b>Escada de valor</b> · Pedido #84920</span><span class="chip hi">Degrau 2 de 4</span>`;
+      body.innerHTML = `<div class="order-stage">
+        <div class="ladder">
+          <div class="lad-step done">1. Dado</div>
+          <div class="lad-step now">2. Informação</div>
+          <div class="lad-step">3. Conhecimento</div>
+          <div class="lad-step">4. Decisão</div>
+        </div>
+        <div class="info-card">
+          <div class="info-top">
+            <span class="info-num">14</span>
+            <span class="info-unit">dias depois do prazo prometido</span>
+          </div>
+          <div class="ctx-tags">
+            <div class="ctx-box"><span class="k">Unidade</span><span class="v">Dias de atraso</span><span class="s">delivered_at − estimated_at</span></div>
+            <div class="ctx-box"><span class="k">Sujeito</span><span class="v">Loja Sul · #84920</span><span class="s">Vendedor parceiro (SP)</span></div>
+            <div class="ctx-box"><span class="k">Momento</span><span class="v">12 de novembro</span><span class="s">Semana 46 · entrega final</span></div>
+          </div>
+          <div class="info-note">${ic('alert')}<span>Um caso isolado ainda não prova um padrão. Precisamos de histórico e critério.</span></div>
+        </div>
+      </div>`;
+    },
+  },
+
+  /* 07 · GUIDED-SPLIT: KNOWLEDGE -> DECISION */
+  {
+    id: 's07', comp: 'split', family: 'order', title: 'Padrão e ação: Conhecimento e Decisão',
+    stepLabel: 'Cena 07 · Onde o valor realmente nasce',
+    heading: 'Cruzando histórico e regra, a informação vira conhecimento e orienta a ação.',
+    hint: 'A curva da Loja Sul cruza a meta combinada (SLA de 5%) por seis semanas seguidas',
+    prose: [
+      `Agora compare aquele pedido isolado com o histórico completo da Loja Sul nas últimas seis semanas e com o ${T('sla', 'SLA')} combinado pelo Velo, que tolera no máximo 5% de atrasos.`,
+      `O gráfico ao lado mostra que não foi azar de uma semana chuvosa: a taxa de atraso da Loja Sul subiu de 12% para <b>38% dos pedidos</b>. Quando você conecta informação, histórico e regra de negócio, nasce o ${T('conhecimento', 'conhecimento')}.`,
+      `E quando a Marina usa esse padrão na reunião de segunda para pausar o cadastro da Loja Sul até regularizar o despacho, fechamos o último degrau: a <b>decisão</b>. É só aqui que toda a arquitetura de dados se paga.`,
+    ],
+    renderStage(body, hd) {
+      hd.innerHTML = `<span class="lbl">${ic('check')}<b>Escada de valor</b> · Loja Sul (6 semanas)</span><span class="chip hi">Degraus 3 e 4</span>`;
+      body.innerHTML = `<div class="order-stage">
+        <div class="ladder">
+          <div class="lad-step done">1. Dado</div>
+          <div class="lad-step done">2. Informação</div>
+          <div class="lad-step now">3. Conhecimento</div>
+          <div class="lad-step dec">4. Decisão</div>
+        </div>
+        <div class="know-grid">
+          <div class="chart-box">
+            <div class="chart-hd"><b>Taxa semanal de atraso · Loja Sul</b><span>38% na sem. 6</span></div>
+            <svg viewBox="0 0 320 155" style="width:100%;height:auto;overflow:visible" aria-label="Curva semanal de atraso da Loja Sul subindo de 12% a 38% acima do limite de 5%">
+              <line x1="28" y1="120" x2="305" y2="120" stroke="var(--hair)" stroke-width="1"/>
+              <line x1="28" y1="106" x2="305" y2="106" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="305" y="100" text-anchor="end" fill="var(--ok)" font-size="10" font-family="var(--mono)" font-weight="600">Limite SLA · 5%</text>
+              <path d="M 38 92 L 90 82 L 142 66 L 194 56 L 246 40 L 298 22" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              ${[[38,92,'12%','S1'],[90,82,'16%','S2'],[142,66,'22%','S3'],[194,56,'26%','S4'],[246,40,'31%','S5'],[298,22,'38%','S6']].map(([x,y,v,l]) => `
+                <circle cx="${x}" cy="${y}" r="4.2" fill="var(--card)" stroke="var(--bad)" stroke-width="2.2"/>
+                <text x="${x}" y="${y-9}" text-anchor="middle" fill="var(--ink)" font-size="10" font-family="var(--mono)" font-weight="600">${v}</text>
+                <text x="${x}" y="138" text-anchor="middle" fill="var(--muted)" font-size="10" font-family="var(--mono)">${l}</text>
+              `).join('')}
+            </svg>
+          </div>
+          <div class="dec-box">
+            <div>
+              <div class="dec-ey">Ação na reunião de segunda</div>
+              <div class="dec-title" style="margin-top:6px">Pausar novos anúncios da Loja Sul por 7 dias</div>
+              <p class="dec-sub" style="margin-top:6px">Acionar o plano de correção de despacho e reavaliar na semana seguinte. Pedido #84920 era sintoma de uma falha recorrente.</p>
+            </div>
+            <span class="chip hi" style="align-self:flex-start;border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:var(--card)">Regra: pausa automática acima de 15% por 3 sem.</span>
+          </div>
+        </div>
+      </div>`;
+    },
+  },
+
+  /* 08 · GUIDED-SPLIT: HiPPO & THE 3 PILLARS */
+  {
+    id: 's08', comp: 'split', title: 'HiPPO e os três pilares',
+    stepLabel: 'Cena 08 · Quando a seta inverte',
+    heading: 'Ter um banco cheio de dados não torna uma empresa orientada a dados.',
+    hint: 'Clique nos três pilares à direita para ver os papéis de governança em detalhe',
+    prose: [
+      `Vendo a escada que acabamos de montar, parece óbvio seguir a evidência. Mas na vida real acontece com frequência o contrário: um executivo entra na sala já convencido de que a culpa é toda da transportadora no Nordeste e pede ao time de dados para "arrumar um gráfico que prove isso".`,
+      `No mercado, esse hábito tem um apelido bem conhecido: ${T('hippo', 'HiPPO')}, a opinião da pessoa mais bem paga da sala. Quando ele manda, o dado deixa de guiar a escolha e vira decoração para uma decisão já tomada.`,
+      `Ser uma ${T('ddo', 'organização orientada a dados')} exige manter a evidência na frente, sustentada por três pilares que precisam trabalhar juntos: <b>cultura</b>, <b>governança</b> e <b>tecnologia</b>. Clique nos pilares ao lado para ver o papel de cada um.`,
+    ],
+    renderStage(body, hd) {
+      let mode = 'ddo', pil = 'gov';
+      const PILS = {
+        cul: { t: 'Cultura', ic: 'users', s: 'Abertura para o dado contrariar crenças antigas.', d: '<b>Na prática:</b> quando o gráfico mostra que o problema do Velo está no prazo de despacho de 18 vendedores e não na transportadora, a diretoria muda o plano em vez de esconder o relatório.' },
+        gov: { t: 'Governança', ic: 'shield', s: 'Papéis claros e respeito a regras como a LGPD.', d: `<b>Três papéis essenciais:</b> ${T('owner', 'Data Owner')} (dono de negócio que define regras e acessos), ${T('steward', 'Data Steward')} (cuida da qualidade e das definições) e ${T('custodian', 'Data Custodian')} (equipe técnica que opera a infraestrutura e a segurança).` },
+        tec: { t: 'Tecnologia', ic: 'cpu', s: 'Plataforma confiável no tempo da decisão.', d: '<b>Na prática:</b> de nada adianta ter a melhor cultura se o painel de atrasos só fica pronto na terça-feira à tarde, um dia depois da reunião de operações.' },
+      };
+      function paint() {
+        hd.innerHTML = `<span class="lbl">${ic('shield')}<b>Cultura, Governança e Tecnologia</b></span><span class="chip">Interativo</span>`;
+        body.innerHTML = `
+          <div class="hippo-toggle">
+            <button type="button" class="h-card bad ${mode === 'hippo' ? 'on' : ''}" data-m="hippo">
+              <span class="ey">Seta invertida · HiPPO</span>
+              <span class="flow">Opinião já tomada → caçar gráfico</span>
+              <span class="desc">O dado é filtrado até confirmar a hipótese de quem tem mais poder na sala.</span>
+            </button>
+            <button type="button" class="h-card ok ${mode === 'ddo' ? 'on' : ''}" data-m="ddo">
+              <span class="ey">Organização orientada a dados</span>
+              <span class="flow">Evidência confiável → decisão</span>
+              <span class="desc">A hipótese vai à prova; se o dado contraria, o plano muda.</span>
+            </button>
+          </div>
+          <div class="pillars">
+            ${Object.entries(PILS).map(([k, p]) => `
+              <button type="button" class="pil ${pil === k ? 'on' : ''}" data-p="${k}">
+                <b>${ic(p.ic)}${p.t}</b>
+                <p>${p.s}</p>
+              </button>`).join('')}
+          </div>
+          <div class="pil-detail">${PILS[pil].d}</div>`;
+        $$('.h-card', body).forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; paint(); }));
+        $$('.pil', body).forEach(b => b.addEventListener('click', () => { pil = b.dataset.p; paint(); }));
+      }
+      paint();
+    },
+  },
+
+  /* 09 · ANNOTATED-STAGE: TRACEABILITY CHAIN (LEFT TO RIGHT) */
+  {
+    id: 's09', comp: 'annotated', title: 'Da estratégia à tabela',
+    stepLabel: 'Cena 09 · Cadeia de rastreabilidade (ida)',
+    lead: `Na prática, como você garante que o banco do Velo sirva à decisão da Marina sem virar bagunça? Ligando cinco níveis numa <b>cadeia de rastreabilidade</b>. Leia da esquerda para a direita: cada elo traduz o anterior em algo mais concreto. Clique em qualquer elo para inspecionar.`,
+    hint: 'Clique nos 5 blocos (especialmente em KPI e Grão) para ver os detalhes ancorados logo abaixo',
+    renderStage(box) {
+      let sel = 3; // start highlighting Grão so the live mini-table immediately grounds the concept
+      const NODES = [
+        { lv: '1 · Empresarial', nm: 'Objetivo', ex: 'Reduzir a taxa semanal de entregas atrasadas no Velo.',
+          k: 'Por que funciona', p: 'Tem direção clara (<b>reduzir</b>) e escopo testável (entregas atrasadas). Frases vagas como “usar Big Data para melhorar a logística” não passam nesse teste.',
+          right: `<div class="m-callout" style="margin:0"><b>Teste rápido do objetivo:</b> no fim do mês, duas pessoas diferentes conseguem concordar se ele foi atingido? Se sim, o elo está firme.</div>` },
+        { lv: '2 · Empresarial', nm: 'Pergunta', ex: 'Quais vendedores e estados mais entregam após o prazo?',
+          k: 'Ponte humana', p: 'A pergunta traduz o objetivo estratégico em algo que um analista consegue investigar com os dados da operação.',
+          right: `<div class="m-callout" style="margin:0"><b>Sem pergunta não há filtro:</b> é ela que corta o banco de 120 colunas para apenas 4 colunas relevantes.</div>` },
+        { lv: '3 · Informacional', nm: 'KPI', ex: 'Pedidos atrasados ÷ pedidos entregues (0 a 100%, semanal).',
+          k: `Os 3 ingredientes de um ${T('kpi', 'KPI')}`, p: 'Coluna bruta não é indicador. Um KPI completo sempre declara <b>fórmula</b>, <b>unidade</b> (0 a 100%) e <b>periodicidade</b> (semanal).',
+          right: `<div class="m-callout" style="margin:0"><code>atrasados / entregues</code> · unidade: <b>% (0 a 100)</b> · cadência: <b>toda segunda</b>.</div>` },
+        { lv: '4 · Informacional', nm: 'Grão', ex: '1 linha por pedido entregue (order_id único).',
+          k: `O que é ${T('grao', 'grão')} na prática`, p: 'É a frase exata que diz o que <b>uma única linha</b> da tabela representa. Com 1 linha por pedido você mede atraso por pedido, mas não vê quais itens estavam dentro da caixa.',
+          right: `<table class="mini-tbl"><thead><tr><th>order_id</th><th>seller_id</th><th>atrasou?</th></tr></thead><tbody>
+            <tr><td>#84920</td><td>loja_sul</td><td style="color:var(--bad);font-weight:600">sim (14d)</td></tr>
+            <tr><td>#84921</td><td>tech_rj</td><td style="color:var(--ok)">não</td></tr>
+            <tr><td>#84922</td><td>casa_sp</td><td style="color:var(--ok)">não</td></tr>
+          </tbody></table>` },
+        { lv: '5 · Dataset', nm: 'Tabelas-fonte', ex: 'pedidos + itens_pedido + clientes (banco do Velo).',
+          k: 'Aterrissagem no banco real', p: 'Só no último elo você aponta quais tabelas físicas alimentam o indicador. E se uma coluna necessária não existir, descobrir essa lacuna cedo evita prometer um KPI impossível.',
+          right: `<div class="m-callout" style="margin:0"><b>Achado honesto:</b> se o banco não registrasse <code>delivered_at</code>, você reportaria a lacuna antes de prometer o painel.</div>` },
+      ];
+      function paint() {
+        const cur = NODES[sel];
+        box.innerHTML = `
+          <div class="ch-dir"><span>Leia da esquerda para a direita: cada elo traduz o anterior</span>${ic('arrowR')}</div>
+          <div class="chain-row">${NODES.map((n, i) => `
+            <button type="button" class="ch-node ${i === sel ? 'on' : ''}" data-i="${i}">
+              <span class="lv">${n.lv}</span>
+              <span class="nm">${n.nm}</span>
+              <span class="ex">${n.ex}</span>
+            </button>`).join('')}
+          </div>
+          <div class="anchor-panel">
+            <div class="ap-tx"><span class="ap-k">${cur.k}</span><p class="ap-p">${cur.p}</p></div>
+            <div>${cur.right}</div>
+          </div>`;
+        $$('.ch-node', box).forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; paint(); }));
+      }
+      paint();
+    },
+  },
+
+  /* 10 · ANNOTATED-STAGE: TRACEABILITY CHAIN (RIGHT TO LEFT) */
+  {
+    id: 's10', comp: 'annotated', title: 'O caminho de volta',
+    stepLabel: 'Cena 10 · Cadeia de rastreabilidade (volta)',
+    lead: `Agora leia a mesma cadeia no sentido contrário, <b>da direita para a esquerda</b>. Toda tabela ou coluna em que você gasta tempo limpando precisa justificar a própria existência servindo a um KPI ou a uma exigência legal. O resto fica para depois.`,
+    hint: 'Repare abaixo nas colunas do Velo que chegam ao objetivo vs. colunas órfãs',
+    renderStage(box) {
+      box.innerHTML = `
+        <div class="ch-dir rev">${ic('arrowL')}<span>Leia da direita para a esquerda: o que justifica cada tabela</span></div>
+        <div class="chain-row">
+          <div class="ch-node on"><span class="lv">Destino</span><span class="nm">Objetivo</span><span class="ex">Reduzir atrasos semanais</span></div>
+          <div class="ch-node on"><span class="lv">← responde</span><span class="nm">Pergunta</span><span class="ex">Quais vendedores e estados?</span></div>
+          <div class="ch-node on"><span class="lv">← alimenta</span><span class="nm">KPI</span><span class="ex">Taxa semanal de atraso (%)</span></div>
+          <div class="ch-node on"><span class="lv">← garante</span><span class="nm">Grão</span><span class="ex">1 linha por pedido</span></div>
+          <div class="ch-node on"><span class="lv">← fornece</span><span class="nm">Tabelas</span><span class="ex">Apenas colunas ligadas ao KPI</span></div>
+        </div>
+        <div class="anchor-panel">
+          <div class="ap-tx">
+            <span class="ap-k">Filtro de prioridade no banco do Velo</span>
+            <p class="ap-p">Limpar colunas órfãs desperdiça semana de engenharia e adiciona risco sem melhorar nenhuma decisão. Se uma coluna não liga a um KPI nem a uma regra de governança, ela não entra no primeiro ciclo.</p>
+          </div>
+          <div class="orphan-strip">
+            <span class="col-tag keep">✓ order_id</span>
+            <span class="col-tag keep">✓ seller_id</span>
+            <span class="col-tag keep">✓ delivered_at</span>
+            <span class="col-tag keep">✓ estimated_at</span>
+            <span class="col-tag keep">✓ customer_state</span>
+            <span class="col-tag drop">peso_embalagem_g</span>
+            <span class="col-tag drop">foto_banner_url</span>
+            <span class="col-tag drop">comprimento_cm</span>
+          </div>
+        </div>`;
+    },
+  },
+
+  /* 11 · GUIDED-SPLIT: RM-ODP IN 5 CLEAN LAYERS */
+  {
+    id: 's11', comp: 'split', title: 'Cinco camadas sem misturar tudo',
+    stepLabel: 'Cena 11 · O mapa do RM-ODP',
+    heading: 'Não misture objetivo de negócio com escolha de servidor na mesma frase.',
+    hint: 'Clique em qualquer uma das 5 camadas à direita para ver a pergunta que ela responde',
+    prose: [
+      `Você reparou que, na cadeia anterior, os dois primeiros elos falavam de negócio e os seguintes falavam de informação, sem citarmos nenhuma ferramenta até agora? Isso não é acaso.`,
+      `Para organizar projetos complexos sem misturar tudo de uma vez, a arquitetura de sistemas usa um mapa em cinco pontos de vista chamado ${T('rmodp', 'RM-ODP')}. Ele separa o <b>porquê</b> (negócio) e o <b>o quê</b> (informação) do <b>como</b> técnico.`,
+      `A regra prática é simples: escolher banco de dados ou Apache Spark antes de fechar objetivo, KPI e grão é tentar construir o telhado de uma casa antes de desenhar a planta.`,
+    ],
+    renderStage(body, hd) {
+      let sel = 0;
+      const LAYERS = [
+        { n: '1', pt: 'Empresarial', en: 'Enterprise', now: true, q: 'Por quê e sob quais regras?', ex: 'No Velo: objetivo de reduzir atrasos, reunião de segunda, papéis da Marina e limites da LGPD.' },
+        { n: '2', pt: 'Informacional', en: 'Information', now: true, q: 'Quais dados, grãos e invariantes?', ex: 'No Velo: KPI de taxa de atraso, grão de 1 linha por pedido e regra “data de entrega nunca pode ser anterior à compra”.' },
+        { n: '3', pt: 'Computacional', en: 'Computational', now: false, q: 'Quais componentes e interfaces?', ex: 'No Velo: serviços de extração, módulos de limpeza e contratos entre etapas do pipeline.' },
+        { n: '4', pt: 'Engenharia', en: 'Engineering', now: false, q: 'Como distribuir e recuperar falhas?', ex: 'No Velo: particionamento por mês, reprocessamento seguro e tolerância a falhas na carga noturna.' },
+        { n: '5', pt: 'Tecnologia', en: 'Technology', now: false, q: 'Quais ferramentas e custos?', ex: 'No Velo: escolher entre DuckDB, Spark, ClickHouse, S3 ou BigQuery — sempre por último.' },
+      ];
+      function paint() {
+        hd.innerHTML = `<span class="lbl">${ic('cpu')}<b>Os 5 pontos de vista do RM-ODP</b></span><span class="chip hi">Ordem importa</span>`;
+        body.innerHTML = `<div class="odp-stack">${LAYERS.map((L, i) => `
+          <button type="button" class="odp-row ${L.now ? 'now' : 'later'} ${i === sel ? 'on' : ''}" data-i="${i}">
+            <span class="odp-idx">0${L.n}</span>
+            <span class="odp-nm">${L.pt}<small>${L.en}</small></span>
+            <span class="odp-q">${L.q}</span>
+            <span class="odp-badge ${L.now ? 'active' : 'wait'}">${L.now ? 'Agora' : 'Depois'}</span>
+          </button>`).join('')}</div>
+          <div class="m-callout" style="margin-top:0"><b>Camada ${LAYERS[sel].pt}:</b> ${LAYERS[sel].ex}</div>`;
+        $$('.odp-row', body).forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; paint(); }));
+      }
+      paint();
+    },
+  },
+
+  /* 12 · WORKBENCH: CHALLENGE 01 — FIX 3 BROKEN LINKS */
+  {
+    id: 'c01', comp: 'workbench', kind: 'challenge', num: 1, title: 'Conserte os 3 elos do Velo',
+    obj: 'Um rascunho da cadeia do Velo chegou com 3 erros clássicos. Clique em cada elo vermelho e escolha o conserto certo.',
+    hint: 'Conserte os 3 elos para liberar o avanço — ou clique em “Pular desafio” se quiser ver depois',
+    renderWork(box, ctx) {
+      const ITEMS = [
+        {
+          id: 'obj', name: 'Elo 1 · Objetivo',
+          broken: '“Usar Big Data e Spark para otimizar a logística do Velo.”',
+          fixed: '“Reduzir a taxa semanal de pedidos entregues após o prazo prometido.”',
+          opts: [
+            { tx: '“Migrar todas as planilhas da operação para a nuvem até sexta.”', ok: false, fb: `Ainda confunde meio tecnológico com objetivo de negócio, medindo ${T('output', 'output em vez de outcome')}.` },
+            { tx: '“Reduzir a taxa semanal de pedidos entregues após o prazo prometido.”', ok: true, fb: 'Perfeito! Tem direção clara (reduzir) e escopo verificável no mundo real, sem misturar tecnologia.' },
+            { tx: '“Gerar valor estratégico com dados de entregas.”', ok: false, fb: 'Bonito num slide, mas impossível de verificar: serve para qualquer empresa e não guia nenhuma métrica.' },
+          ],
+        },
+        {
+          id: 'kpi', name: 'Elo 2 · KPI',
+          broken: '“Coluna delivered_at da tabela pedidos.”',
+          fixed: '“Pedidos com delivered_at > estimated_at ÷ pedidos entregues (0 a 100%, semanal).”',
+          opts: [
+            { tx: '“Pedidos com delivered_at > estimated_at ÷ pedidos entregues (0 a 100%, semanal).”', ok: true, fb: `Isso! Um ${T('kpi', 'KPI')} completo sempre declara fórmula, unidade e periodicidade.` },
+            { tx: '“Número de tabelas limpas pela engenharia na semana.”', ok: false, fb: 'Mede esforço técnico interno, não diz se os clientes pararam de receber pedidos atrasados.' },
+            { tx: '“Coluna dias_atraso.”', ok: false, fb: 'Uma coluna sozinha ainda é matéria-prima. Sem fórmula de agregação, unidade e cadência, não é KPI.' },
+          ],
+        },
+        {
+          id: 'grain', name: 'Elo 3 · Grão da tabela',
+          broken: 'Tabela unida com itens_pedido: pedido #84920 (2 itens) aparece 2× e distorce o atraso.',
+          fixed: '1 linha por pedido entregue (order_id único antes de contar atrasos).',
+          opts: [
+            { tx: 'Apagar manualmente a segunda linha do pedido #84920 no notebook.', ok: false, fb: 'Conserto manual esconde o defeito estrutural. Amanhã outro pedido com 3 itens vai distorcer a conta de novo.' },
+            { tx: '1 linha por pedido entregue (order_id único antes de contar atrasos).', ok: true, fb: 'Exato! Corrigindo o grão, cada pedido pesa uma única vez e a taxa real cai de 33,3% (falsa) para 20,0% (verdadeira).' },
+            { tx: 'Manter 1 linha por item e dividir o resultado final por 2.', ok: false, fb: 'Nem todo pedido tem exatamente 2 itens! Dividir por 2 cria um erro silencioso diferente a cada semana.' },
+          ],
+        },
+      ];
+      const fixed = new Set(state.solved.includes('c01') ? ['obj', 'kpi', 'grain'] : []);
+      let sel = fixed.size === 3 ? 2 : 0;
+      let fb = null;
+
+      function paint() {
+        const cur = ITEMS[sel];
+        const grainOk = fixed.has('grain');
+        box.innerHTML = `
+          <div class="c1-chain">${ITEMS.map((it, i) => {
+            const isOk = fixed.has(it.id);
+            return `<button type="button" class="c1-slot ${isOk ? 'fixed' : ''} ${i === sel ? 'sel' : ''}" data-i="${i}">
+              <span class="st"><span>${it.name}</span><span class="tag">${isOk ? '✓ Corrigido' : '✗ Quebrado'}</span></span>
+              <span class="val">${isOk ? it.fixed : it.broken}</span>
+            </button>`;
+          }).join('')}</div>
+          <div class="c1-grid">
+            <div class="c1-opts">
+              <div style="font:600 13px/1.3 var(--chrome);color:var(--ink)">Escolha o conserto para <b>${cur.name}</b>:</div>
+              ${cur.opts.map((o, oi) => `<button type="button" class="opt-btn ${fixed.has(cur.id) && o.ok ? 'ok' : ''}" data-o="${oi}">${o.tx}</button>`).join('')}
+              ${fb ? `<div class="fb-box ${fb.ok ? 'ok' : 'bad'}">${fb.tx}</div>` : ''}
+            </div>
+            <div class="vcard" style="box-shadow:none">
+              <div class="vcard-hd"><span>Amostra ao vivo do grão · Velo</span><span style="font-family:var(--mono);color:${grainOk ? 'var(--ok)' : 'var(--bad)'}">${grainOk ? '1 ÷ 5 = 20,0% (real)' : '2 ÷ 6 = 33,3% (inflado)'}</span></div>
+              <table class="mini-tbl">
+                <thead><tr><th>order_id</th><th>item</th><th>atrasou?</th></tr></thead>
+                <tbody>
+                  <tr class="${grainOk ? 'okrow' : 'dup'}"><td>#84920</td><td>${grainOk ? 'pedido inteiro' : 'item 1 (fone)'}</td><td>sim</td></tr>
+                  ${grainOk ? '' : '<tr class="dup"><td>#84920</td><td>item 2 (cabo)</td><td>sim (duplicado!)</td></tr>'}
+                  <tr><td>#84921</td><td>${grainOk ? 'pedido inteiro' : 'item 1'}</td><td>não</td></tr>
+                  <tr><td>#84922</td><td>${grainOk ? 'pedido inteiro' : 'item 1'}</td><td>não</td></tr>
+                  <tr><td>#84923</td><td>${grainOk ? 'pedido inteiro' : 'item 1'}</td><td>não</td></tr>
+                  <tr><td>#84924</td><td>${grainOk ? 'pedido inteiro' : 'item 1'}</td><td>não</td></tr>
+                </tbody>
+              </table>
+              <span style="font:400 12px/1.45 var(--body);color:var(--muted)">${grainOk ? 'Cada pedido aparece uma única vez: a taxa de atraso agora reflete a realidade.' : 'Porque o pedido #84920 tem 2 itens, um único atraso está sendo contado duas vezes.'}</span>
+            </div>
+          </div>`;
+        $$('.c1-slot', box).forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; fb = null; paint(); }));
+        $$('.opt-btn', box).forEach(b => b.addEventListener('click', () => {
+          const opt = cur.opts[+b.dataset.o];
+          fb = { ok: opt.ok, tx: opt.fb };
+          if (opt.ok) {
+            fixed.add(cur.id);
+            if (fixed.size === 3) ctx.solve();
+            else {
+              const nextIdx = ITEMS.findIndex(x => !fixed.has(x.id));
+              if (nextIdx >= 0) sel = nextIdx;
+            }
+          } else {
+            b.classList.add('bad');
+          }
+          paint();
+        }));
+      }
+      if (fixed.size === 3) ctx.solve();
+      paint();
+    },
+  },
+
+  /* 13 · WORKBENCH: ACTIVE RECALL (NEW SCENARIO, OWN WORDS) */
+  {
+    id: 'r01', comp: 'workbench', kind: 'recall', num: 1, title: 'Recall ativo · O faturamento dobrado',
+    obj: 'Cenário novo, mesma lógica: explique em 1 ou 2 linhas para o seu colega por que o faturamento dobrou.',
+    hint: 'Escreva com as suas palavras (sem consultar) e clique em Conferir resposta',
+    renderWork(box, ctx) {
+      let done = state.solved.includes('r01');
+      let draft = '';
+      let grading = false;
+      let result = null;
+      const RUBRIC = [
+        { id: 'grain', label: 'Identificou que o JOIN mudou o grão da tabela (de 1 linha por pedido para 1 linha por item).' },
+        { id: 'repeat', label: 'Explicou que o valor total do pedido ficou repetido em cada item, fazendo a soma contar o mesmo pedido duas vezes (não houve cobrança duplicada no caixa).' },
+      ];
+      const MODEL = 'Não houve cobrança duplicada no caixa. Ao fazer JOIN de pedidos com itens_pedido, o grão mudou de 1 linha por pedido para 1 linha por item, repetindo o valor total do pedido (R$ 125) em cada linha e dobrando a soma para R$ 500.';
+
+      function paint() {
+        box.innerHTML = `<div class="r1-grid">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="peer-msg">
+              <div class="vcard-hd"><span>App de entregas · Mensagem de um colega</span><span>agora</span></div>
+              <p class="peer-quote">“Pessoal, fiz um ${T('join', 'JOIN')} da tabela <code>pedidos</code> com <code>itens_pedido</code> para somar o faturamento da noite e deu <b>R$ 500</b>, mas no caixa só entraram <b>R$ 250</b>! O banco deve ter cobrado cada cliente duas vezes.”</p>
+            </div>
+            <table class="mini-tbl">
+              <thead><tr><th>pedido_id</th><th>item</th><th>valor_pedido</th></tr></thead>
+              <tbody>
+                <tr class="${done ? 'okrow' : 'dup'}"><td>#101</td><td>${done ? '2 itens (agregado)' : 'Hambúrguer'}</td><td>R$ 125</td></tr>
+                ${done ? '' : '<tr class="dup"><td>#101</td><td>Refrigerante</td><td>R$ 125 (repetido)</td></tr>'}
+                <tr class="${done ? 'okrow' : 'dup'}"><td>#102</td><td>${done ? '2 itens (agregado)' : 'Pizza'}</td><td>R$ 125</td></tr>
+                ${done ? '' : '<tr class="dup"><td>#102</td><td>Suco</td><td>R$ 125 (repetido)</td></tr>'}
+              </tbody>
+            </table>
+            <div class="rev-bar">
+              <span>Soma do gráfico: <b class="${done ? 'big-ok' : 'big-bad'}">${done ? 'R$ 250 (correto)' : 'R$ 500 (dobrado)'}</b></span>
+              <span>Caixa real: <b>R$ 250</b></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label for="rcIn" style="font:600 13px/1.3 var(--chrome);color:var(--ink)">Sua explicação para o colega (1–2 linhas):</label>
+            <textarea id="rcIn" class="rc-area" placeholder="Escreva com as suas palavras o que realmente aconteceu na tabela…">${esc(draft)}</textarea>
+            <div class="rc-actions">
+              <button type="button" class="btn-prim" id="rcSend" ${grading ? 'disabled' : ''}>${ic('spark')}${grading ? 'Avaliando…' : 'Conferir resposta'}</button>
+              <button type="button" class="btn-sec" id="rcModel">Ver resposta de referência</button>
+            </div>
+            <div class="rc-res" id="rcRes"></div>
+          </div>
+        </div>`;
+
+        const ta = $('#rcIn', box);
+        ta.addEventListener('input', () => { draft = ta.value; });
+        ta.addEventListener('keydown', e => {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); submit(); }
+        });
+        $('#rcSend', box).addEventListener('click', submit);
+        $('#rcModel', box).addEventListener('click', () => {
+          done = true;
+          result = { mode: 'self' };
+          ctx.solve();
+          paint();
+        });
+
+        const resEl = $('#rcRes', box);
+        if (result) {
+          if (result.mode === 'ai') {
+            const cls = result.verdict === 'solid' ? 'ok' : result.verdict === 'partial' ? '' : 'bad';
+            resEl.innerHTML = `<div class="fb-box ${cls}"><b>Tutor de IA:</b> ${esc(result.feedback)}</div>
+              <div class="rub-list">${(result.criteria || []).map(c => `<div class="rub-item"><b style="color:${c.met ? 'var(--ok)' : 'var(--bad)'}">${c.met ? '✓' : '✗'}</b><span>${esc(c.note || c.id)}</span></div>`).join('')}</div>`;
+          } else {
+            const loginNote = result.mode === 'login_required'
+              ? `<div class="fb-box"><b>Correção automática com IA:</b> <a href="${esc(result.loginUrl || '/login')}" style="color:var(--brand);font-weight:600">Entre no the Companion</a> para receber feedback personalizado. Enquanto isso, confira sua resposta pela rubrica abaixo:</div>`
+              : '';
+            resEl.innerHTML = `${loginNote}
+              <div class="fb-box ok"><b>Resposta de referência:</b> ${MODEL}</div>
+              <div class="rub-list">${RUBRIC.map(r => `<label class="rub-item"><input type="checkbox" checked><span>${r.label}</span></label>`).join('')}</div>`;
+          }
+        }
+      }
+
+      async function submit() {
+        const answer = draft.trim();
+        if (answer.length < 10) {
+          $('#rcRes', box).innerHTML = `<div class="fb-box bad">Escreva pelo menos uma frase curta explicando o que aconteceu na junção das tabelas.</div>`;
+          return;
+        }
+        grading = true; paint();
+        let res = { mode: 'offline' };
+        try {
+          if (window.M8AI && typeof M8AI.grade === 'function') {
+            res = await M8AI.grade({
+              lessonId: 'comp-1-1', itemId: 'gold-r01-grain', kind: 'recall',
+              prompt: 'Um colega fez JOIN de pedidos com itens_pedido e o faturamento dobrou de R$ 250 para R$ 500. Explique em 1-2 linhas o que realmente aconteceu.',
+              rubric: RUBRIC, modelAnswer: MODEL, answer,
+            });
+          }
+        } catch (e) { res = { mode: 'offline' }; }
+        grading = false;
+        result = res;
+        done = true;
+        ctx.solve();
+        paint();
+      }
+
+      if (done) ctx.solve();
+      paint();
+    },
+  },
+];
+
+/* ================= ENGINE ================= */
+const host = $('#host'), shell = $('#shell'), prog = $('#prog');
+const btnNext = $('#btnNext'), btnBack = $('#btnBack'), btnSkip = $('#btnSkip');
+let cur = -1;
+
+// Build progress dots
+SCENES.forEach((sc, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = sc.comp === 'workbench' ? 'ch' : '';
+  b.setAttribute('aria-label', `${String(i + 1).padStart(2, '0')} · ${sc.title}`);
+  b.innerHTML = `<span class="tt">${String(i + 1).padStart(2, '0')} · ${sc.title}</span>`;
+  b.addEventListener('click', () => go(i));
+  prog.appendChild(b);
+});
+
+function paintChrome() {
+  const sc = SCENES[cur];
+  $$('#prog button').forEach((b, i) => {
+    b.classList.toggle('cur', i === cur);
+    b.classList.toggle('seen', i < cur || i <= (state.seen || 0));
+    b.classList.toggle('solved', state.solved.includes(SCENES[i].id));
+  });
+  $('#count').innerHTML = `<b>${String(cur + 1).padStart(2, '0')}</b> / ${String(SCENES.length).padStart(2, '0')}`;
+  $('#crumbTitle').textContent = sc.title;
+  $('#footHint').textContent = sc.hint || '';
+  btnBack.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  const isWork = sc.comp === 'workbench';
+  const isSolved = state.solved.includes(sc.id);
+  btnSkip.classList.toggle('show', isWork && !isSolved);
+  btnNext.disabled = isWork && !isSolved;
+  $('#nextLbl').textContent = cur === SCENES.length - 1 ? 'Fim do Arco 1 (preview)' : isWork ? 'Continuar' : 'Continuar';
+  if (cur === SCENES.length - 1 && (!isWork || isSolved)) btnNext.disabled = false;
+}
+
+function go(idx) {
+  idx = Math.max(0, Math.min(SCENES.length - 1, idx));
+  if (idx === cur) return;
+  hideTip();
+  cur = idx;
+  state.cur = idx;
+  state.seen = Math.max(state.seen || 0, idx);
+  save();
+  if (location.hash !== '#' + SCENES[idx].id) history.replaceState(null, '', '#' + SCENES[idx].id);
+
+  const sc = SCENES[idx];
+  shell.classList.toggle('mode-workbench', sc.comp === 'workbench');
+
+  if (sc.comp === 'editorial') {
+    sc.render(host);
+  } else if (sc.comp === 'split') {
+    host.innerHTML = `<div class="comp-split">
+      <div class="mentor-rail">
+        <div class="m-step"><span class="dot"></span>${sc.stepLabel}</div>
+        <h2 class="m-title">${sc.heading}</h2>
+        <div class="m-prose">${sc.prose.map(p => `<p>${p}</p>`).join('')}</div>
+        ${sc.callout ? `<div class="m-callout">${sc.callout}</div>` : ''}
+      </div>
+      <div class="stage-card">
+        <div class="stage-hd" id="stHd"></div>
+        <div class="stage-body" id="stBody"></div>
+      </div>
+    </div>`;
+    sc.renderStage($('#stBody', host), $('#stHd', host));
+    // Bidirectional highlight for .sync spans
+    $$('.sync', host).forEach(sp => {
+      sp.addEventListener('pointerenter', () => {
+        $$('.col-pill.hot', host).forEach(p => { p.style.transform = 'scale(1.07)'; });
+      });
+      sp.addEventListener('pointerleave', () => {
+        $$('.col-pill.hot', host).forEach(p => { p.style.transform = ''; });
+      });
+    });
+  } else if (sc.comp === 'annotated') {
+    host.innerHTML = `<div class="comp-annotated">
+      <div class="as-top">
+        <div class="m-step"><span class="dot"></span>${sc.stepLabel}</div>
+        <p class="as-lead">${sc.lead}</p>
+      </div>
+      <div class="as-stage" id="asBox"></div>
+    </div>`;
+    sc.renderStage($('#asBox', host));
+  } else if (sc.comp === 'workbench') {
+    const isRecall = sc.kind === 'recall';
+    host.innerHTML = `<div class="comp-work">
+      <div class="wb-head">
+        <div class="wb-left">
+          <span class="wb-pill ${isRecall ? 'recall' : ''}">${ic(isRecall ? 'spark' : 'target')}${isRecall ? 'Recall ativo' : `Sua vez · Desafio 0${sc.num}`}</span>
+          <span class="wb-obj">${sc.obj}</span>
+        </div>
+      </div>
+      <div class="wb-box" id="wbBox"></div>
+    </div>`;
+    const ctx = {
+      solve() {
+        if (!state.solved.includes(sc.id)) { state.solved.push(sc.id); save(); }
+        paintChrome();
+      },
+    };
+    sc.renderWork($('#wbBox', host), ctx);
+  }
+
+  paintChrome();
+  if (window.M8AI && M8AI.refresh) M8AI.refresh();
+}
+
+/* ================= TOOLTIP ENGINE (WORKS EVERYWHERE) ================= */
+const tip = $('#tip');
+let tipFor = null, tipPinned = false;
+function showTip(el, pin) {
+  const d = TERMS[el.dataset.term]; if (!d) return;
+  $('.pt', tip).textContent = d[0];
+  $('.en', tip).textContent = d[1];
+  $('.df', tip).textContent = d[2];
+  if (tipFor && tipFor !== el) tipFor.classList.remove('open');
+  tipFor = el; tipPinned = !!pin; el.classList.add('open');
+  tip.classList.add('on');
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  const left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width / 2 - tw / 2));
+  const top = r.top - th - 10 > 64 ? r.top - th - 10 : r.bottom + 10;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+function hideTip() {
+  tip.classList.remove('on');
+  if (tipFor) tipFor.classList.remove('open');
+  tipFor = null; tipPinned = false;
+}
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return;
+  const t = e.target.closest && e.target.closest('.term[data-term]');
+  if (t) { if (!tipPinned || tipFor !== t) showTip(t, false); }
+  else if (!tipPinned && !(e.target.closest && e.target.closest('.tip'))) hideTip();
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.term[data-term]');
+  if (t) { e.stopPropagation(); if (tipFor === t && tipPinned) hideTip(); else showTip(t, true); return; }
+  if (tipPinned && !(e.target.closest && e.target.closest('.tip'))) hideTip();
+}, true);
+
+/* ================= THEME, HELP, KEYBOARD ================= */
+function paintTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  $('#btnTheme').innerHTML = ic(dark ? 'sun' : 'moon');
+}
+function toggleTheme() {
+  const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  state.theme = t; save();
+  try { const s = JSON.parse(localStorage.getItem('m8-companion-v1') || '{}'); s.theme = t; localStorage.setItem('m8-companion-v1', JSON.stringify(s)); } catch (e) {}
+  paintTheme();
+}
+paintTheme();
+$('#btnTheme').addEventListener('click', toggleTheme);
+$('#btnHelp').addEventListener('click', () => $('#ovHelp').classList.add('show'));
+$('#closeHelp').addEventListener('click', () => $('#ovHelp').classList.remove('show'));
+$('#ovHelp').addEventListener('click', e => { if (e.target.id === 'ovHelp') $('#ovHelp').classList.remove('show'); });
+
+btnNext.addEventListener('click', () => { if (cur < SCENES.length - 1) go(cur + 1); });
+btnBack.addEventListener('click', () => { if (cur > 0) go(cur - 1); });
+btnSkip.addEventListener('click', () => { if (cur < SCENES.length - 1) go(cur + 1); });
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tg = e.target;
+  const typing = tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT');
+  if (e.key === 'Escape') { $('#ovHelp').classList.remove('show'); hideTip(); return; }
+  if (typing) return;
+  if (e.key === 't' || e.key === 'T') { toggleTheme(); return; }
+  if (e.key === '?') { $('#ovHelp').classList.toggle('show'); return; }
+  if ($('#ovHelp').classList.contains('show')) return;
+  if (e.key === 'Enter' || e.key === 'ArrowRight') {
+    if (tg && tg.tagName === 'BUTTON' && e.key === 'Enter') return;
+    if (!btnNext.disabled && cur < SCENES.length - 1) { e.preventDefault(); go(cur + 1); }
+  } else if (e.key === 'ArrowLeft') {
+    if (cur > 0) { e.preventDefault(); go(cur - 1); }
+  }
+});
+
+/* ================= M8AI TUTOR INTEGRATION ================= */
+function initAI() {
+  if (!window.M8AI || initAI.done) return;
+  initAI.done = true;
+  try {
+    M8AI.init({
+      lessonId: 'comp-1-1',
+      lessonTitle: 'Organização Data-Driven & Da Decisão ao Dado (Arco 1)',
+      mountTrigger: '#aiSlot',
+      triggerClass: 'tbtn',
+      iconClass: 'i',
+      getSceneContext: () => {
+        const sc = SCENES[cur] || SCENES[0];
+        const txt = (sc.prose ? sc.prose.join(' ') : sc.narr || sc.lead || sc.obj || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        return { sceneId: sc.id, sceneTitle: sc.title, arc: 'Arco 1 · Da Decisão ao Dado', narration: txt };
+      },
+    });
+  } catch (e) {}
+}
+if (window.M8AI) initAI(); else document.addEventListener('DOMContentLoaded', initAI);
+
+/* ================= BOOT ================= */
+function syncHash() {
+  const hashId = location.hash.slice(1);
+  const idx = SCENES.findIndex(s => s.id === hashId);
+  go(idx >= 0 ? idx : 0);
+}
+window.addEventListener('hashchange', syncHash);
+syncHash();
+</script>
+</body>
+</html>
