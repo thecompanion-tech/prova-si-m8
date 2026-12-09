@@ -407,10 +407,11 @@ window.M8.STAGES = window.M8.STAGES || {};
           ${groups.map((g, gi) => `<div class="chapter" data-axis="${esc(g.a.id)}" style="animation-delay:${80 + gi * 70}ms">
             <div class="ch-axis"><span class="ink" aria-hidden="true"></span>${svgI(AXIS_IC[g.a.id] || AXIS_IC.arena, 'ic ch-ic')}<h3>${esc(g.a.label)}</h3></div>
             <ol class="ch-list">${g.ls.map((l) => {
-              const m = lessonMeta(l.id), L = M8.LESSONS[l.id], cin = !!l.cinemaUrl;
+              const m = lessonMeta(l.id), L = M8.LESSONS[l.id], cin = !!l.cinemaUrl, stMode = !!l.studyMode;
               const n = cin ? (lessonStatus(l.id).n || 0) : ((L && L.beats) || []).length;
-              const unit = cin ? `${n} cenas` : `${n} passos`;
-              const meta = [m.estimatedMin ? `${m.estimatedMin} min${cin ? '' : ' de leitura'}` : '', cin ? 'aula-filme interativa' : '', n ? unit : ''].filter(Boolean).join(' · ');
+              const unit = stMode ? `${n} passos` : cin ? `${n} cenas` : `${n} passos`;
+              const kindLbl = stMode ? 'estudo + simulado' : cin ? 'aula-filme interativa' : '';
+              const meta = [m.estimatedMin ? `${m.estimatedMin} min${cin ? '' : ' de leitura'}` : '', kindLbl, n ? unit : ''].filter(Boolean).join(' · ');
               return `<li><a class="ch-row" href="${esc(lessonHref(l.id))}">
                 <span class="code">${esc(m.code)}</span>
                 <span class="ch-main"><span class="t">${esc(m.title)}</span><span class="meta">${meta}</span></span>

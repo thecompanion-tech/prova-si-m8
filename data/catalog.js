@@ -29,7 +29,7 @@ window.M8.CATALOG = {
       questions: 'Q1–Q8 + Q21',
       summary: 'Do dado bruto ao produto de dados: ciclo de vida, OLTP/OLAP, ETL/ELT, Medalhão, Star Schema, Cubos OLAP, DAGs e testes automatizados.',
       lessons: [
-        { id: 'comp-1-1', code: '1.1', cinemaUrl: 'cinema-1-1.html', title: 'Organização Data-Driven, Ciclo de Vida & OLTP vs. OLAP', examRefs: ['Q1', 'Q2'], estimatedMin: 16 },
+        { id: 'comp-1-1', code: '1.1', cinemaUrl: 'study.html?id=comp-1-1', cinemaStore: 'm8-study-comp-1-1', studyMode: true, title: 'Organização Data-Driven, Ciclo de Vida & OLTP vs. OLAP', examRefs: ['Q1', 'Q2'], estimatedMin: 18 },
         { id: 'comp-1-2', code: '1.2', cinemaUrl: 'cinema-1-2.html', title: 'Do Object Storage ao Lakehouse: ETL vs. ELT e Arquitetura Medalhão', examRefs: ['Q3', 'Q4', 'Q21a'], estimatedMin: 22 },
         { id: 'comp-1-3', code: '1.3', cinemaUrl: 'cinema-1-3.html', title: 'Modelagem Dimensional (Star Schema) & Cubos OLAP', examRefs: ['Q5', 'Q6', 'Q21b'], estimatedMin: 20 },
         { id: 'comp-1-4', code: '1.4', cinemaUrl: 'cinema-1-4.html', title: 'Orquestração com DAGs, DataApp em Camadas, ATAM & pytest', examRefs: ['Q7', 'Q8'], estimatedMin: 18 },
@@ -41,9 +41,9 @@ window.M8.CATALOG = {
       questions: 'Q9–Q11 + Q22a',
       summary: 'Estatística aplicada e ML: pré-processamento e Z-score, PCA e covariância, regressão, p-valor, erros Tipo I/II e K-Means.',
       lessons: [
-        { id: 'mat-2-1', code: '2.1', title: 'Pré-processamento: Ausentes, Outliers, Encoding & Padronização (Z-score)', examRefs: ['Q9'], estimatedMin: 16 },
-        { id: 'mat-2-2', code: '2.2', title: 'PCA & Covariância', examRefs: ['Q10', 'Q22a'], estimatedMin: 18 },
-        { id: 'mat-2-3', code: '2.3', title: 'Regressão Linear & Logística, Teste de Hipótese (p-valor, Erros I/II) & K-Means', examRefs: ['Q11', 'Q22a'], estimatedMin: 20 },
+        { id: 'mat-2-1', code: '2.1', cinemaUrl: 'study.html?id=mat-2-1', cinemaStore: 'm8-study-mat-2-1', studyMode: true, title: 'Pré-processamento: Ausentes, Outliers, Encoding & Padronização (Z-score)', examRefs: ['Q9'], estimatedMin: 16 },
+        { id: 'mat-2-2', code: '2.2', cinemaUrl: 'study.html?id=mat-2-2', cinemaStore: 'm8-study-mat-2-2', studyMode: true, title: 'PCA & Covariância', examRefs: ['Q10'], estimatedMin: 18 },
+        { id: 'mat-2-3', code: '2.3', cinemaUrl: 'study.html?id=mat-2-3', cinemaStore: 'm8-study-mat-2-3', studyMode: true, title: 'Regressão Linear & Logística, Teste de Hipótese (p-valor, Erros I/II) & K-Means', examRefs: ['Q11', 'Q22a'], estimatedMin: 22 },
       ],
     },
     {
@@ -52,9 +52,9 @@ window.M8.CATALOG = {
       questions: 'Q12–Q15 + Q21b',
       summary: 'BI e inteligência de mercado, mapa perceptual, transformação digital omnichannel/phygital e economia da inovação.',
       lessons: [
-        { id: 'neg-3-1', code: '3.1', title: 'BI, Inteligência de Mercado & Mapa Perceptual', examRefs: ['Q12', 'Q13', 'Q21b'], estimatedMin: 16 },
-        { id: 'neg-3-2', code: '3.2', title: 'Transformação Digital, Inovação Aberta & Estratégia Omnichannel/Phygital', examRefs: ['Q14'], estimatedMin: 15 },
-        { id: 'neg-3-3', code: '3.3', title: 'Economia da Inovação: Schumpeter, Ciclos & Curva de Difusão', examRefs: ['Q15'], estimatedMin: 16 },
+        { id: 'neg-3-1', code: '3.1', cinemaUrl: 'study.html?id=neg-3-1', cinemaStore: 'm8-study-neg-3-1', studyMode: true, title: 'BI, Inteligência de Mercado & Mapa Perceptual', examRefs: ['Q12', 'Q13', 'Q21b'], estimatedMin: 18 },
+        { id: 'neg-3-2', code: '3.2', cinemaUrl: 'study.html?id=neg-3-2', cinemaStore: 'm8-study-neg-3-2', studyMode: true, title: 'Transformação Digital, Inovação Aberta & Estratégia Omnichannel/Phygital', examRefs: ['Q14'], estimatedMin: 16 },
+        { id: 'neg-3-3', code: '3.3', cinemaUrl: 'study.html?id=neg-3-3', cinemaStore: 'm8-study-neg-3-3', studyMode: true, title: 'Economia da Inovação: Schumpeter, Ciclos & Curva de Difusão', examRefs: ['Q15'], estimatedMin: 18 },
       ],
     },
     {
