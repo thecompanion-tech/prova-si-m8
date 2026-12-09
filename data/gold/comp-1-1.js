@@ -324,57 +324,92 @@ window.M8GOLD['comp-1-1'] = {
     },
 
     {
+      id: 'a1-hippo',
+      kind: 'split',
+      arc: 'Arco 1 · Da Decisão ao Dado',
+      title: 'HiPPO vs. organização orientada a dados',
+      prose: [
+        'Agora imagine a reunião em que você mostra essa curva de 38% de atraso na Loja Sul. Se um diretor sênior bater na mesa dizendo que confia no dono da loja e mandar ignorar o gráfico, o Velo não é orientado a dados, mesmo com terabytes armazenados. Esse hábito de deixar o cargo mandar acima da evidência chama-se {{hippo|HiPPO}}.',
+        'Uma {{ddo|organização orientada a dados}} faz o oposto: decisões recorrentes são guiadas por evidências confiáveis, inclusive quando o dado contraria a intuição de quem tem o cargo mais alto.',
+        'Na prática, isso não acontece só comprando bancos ou ferramentas de BI. Três pilares precisam sustentar a operação ao mesmo tempo: <b>cultura</b> (aceitar quando a evidência muda o plano), <b>governança</b> (regras e responsáveis claros) e <b>tecnologia</b> (entregar o dado confiável no tempo da decisão).',
+      ],
+      caderno: '<b>{{hippo|HiPPO}}</b> = decisão pela opinião do cargo mais alto (usando gráficos só para confirmar). Ser <b>{{ddo|data-driven}}</b> exige 3 pilares juntos: <b>cultura</b> de evidências + <b>governança</b> com papéis claros + <b>tecnologia</b> no tempo da decisão.',
+      visualTitle: 'A seta da decisão e os 3 pilares',
+      visualBadge: 'Cultura · Governança · Tech',
+      visualHtml: `
+        <div class="v-grid2" style="margin-bottom:10px">
+          <div class="v-box bad">
+            <span class="v-k">Seta invertida · {{hippo|HiPPO}}</span>
+            <span class="v-t">Hierarquia decide -> gráfico obedece</span>
+            <span class="v-p">O gestor decide no achismo (“confio na Loja Sul”) e manda o time caçar um recorte que confirme a escolha pronta.</span>
+          </div>
+          <div class="v-box ok">
+            <span class="v-k">{{ddo|Organização Data-Driven}}</span>
+            <span class="v-t">Evidência confiável -> decisão recorrente</span>
+            <span class="v-p">A regra de pausa (&gt;15% de atraso por 3 semanas) vale para qualquer loja, com critérios transparentes e auditáveis.</span>
+          </div>
+        </div>
+        <div class="v-grid3">
+          <div class="v-box hi">
+            <span class="v-k">Pilar 1</span>
+            <span class="v-t">Cultura</span>
+            <span class="v-p">Abertura real para mudar o plano quando o dado contraria uma crença antiga da diretoria.</span>
+          </div>
+          <div class="v-box hi">
+            <span class="v-k">Pilar 2</span>
+            <span class="v-t">Governança</span>
+            <span class="v-p">Papéis claros sobre quem decide acessos, quem garante qualidade e quem protege dados pela {{lgpd|LGPD}}.</span>
+          </div>
+          <div class="v-box hi">
+            <span class="v-k">Pilar 3</span>
+            <span class="v-t">Tecnologia</span>
+            <span class="v-p">Plataforma capaz de entregar o dado limpo na segunda às 9h, e não só na terça depois da reunião.</span>
+          </div>
+        </div>
+      `,
+    },
+
+    {
       id: 'a1-ddo-pilares',
       kind: 'split',
       arc: 'Arco 1 · Da Decisão ao Dado',
-      title: 'Cultura orientada a evidências e papéis de governança',
+      title: 'Os 3 papéis de governança: Caneta, Lupa e Chave',
       prose: [
-        'Agora imagine a reunião em que você mostra essa curva de 38% de atraso na Loja Sul. Se um diretor sênior bater na mesa dizendo que confia no dono da loja e mandar ignorar o gráfico, o Velo não é orientado a dados, mesmo com terabytes armazenados. Na prática, esse hábito de deixar o cargo mandar acima da evidência chama-se {{hippo|HiPPO}}.',
-        'Uma {{ddo|organização orientada a dados}} sustenta decisões recorrentes em evidências confiáveis, apoiada por cultura, tecnologia e <b>governança</b>. Só que falar "governança" no abstrato não ajuda ninguém: imagine que hoje de manhã o Marketing pediu no Slack os CPFs dos clientes que sofreram atraso para mandar um cupom, e ao mesmo tempo dois painéis mostraram números diferentes de atraso. Quem resolve o quê?',
-        'Para nenhum dado ficar órfão, três papéis dividem o trabalho com fronteiras muito nítidas: o {{owner|Data Owner}} tem <b>a caneta</b> (decide regras de negócio e quem pode acessar), o {{steward|Data Steward}} tem <b>a lupa</b> (garante qualidade e que todo mundo usa a mesma definição) e o {{custodian|Data Custodian}} tem <b>a chave do servidor</b> (executa tecnicamente o acesso, backup e criptografia). Clique nas situações ao lado para ver cada um agindo na prática.',
+        'Falar "governança" no abstrato não fixa na cabeça. Então imagine uma única cena real no Velo hoje de manhã: o Marketing pediu os <b>CPFs dos clientes que sofreram atraso</b> para mandar cupom, e na mesma hora dois painéis mostraram números diferentes de atraso. Quem resolve o quê?',
+        'Para nenhum dado ficar órfão, três papéis dividem a responsabilidade com fronteiras bem nítidas. Pense em <b>Caneta · Lupa · Chave</b>: o {{owner|Data Owner}} tem <b>a caneta</b> (único com autoridade de negócio para dizer sim ou não para finalidade, acesso e prazo); o {{steward|Data Steward}} tem <b>a lupa</b> (garante que o dado está limpo, sem duplicatas e com a mesma definição para toda a empresa); e o {{custodian|Data Custodian}} tem <b>a chave do servidor</b> (executa tecnicamente no banco o que foi decidido).',
+        'Repare no quadro ao lado tanto o que cada um <b>faz</b> quanto o que cada um <b>não faz</b> na cena do Velo. É essa separação que evita confusão.',
       ],
-      caderno: 'Três papéis de governança (pense em <b>Caneta · Lupa · Chave</b>): <b>{{owner|Data Owner}}</b> (Caneta/Negócio) <b>decide</b> quem acessa, pra quê e por quanto tempo; <b>{{steward|Data Steward}}</b> (Lupa/Qualidade) <b>garante</b> dados limpos, sem duplicatas e com definição única; <b>{{custodian|Data Custodian}}</b> (Chave/TI) <b>implementa</b> no banco as permissões, criptografia e backups.',
-      visualTitle: 'Na prática: 3 pessoas resolvendo a mesma crise no Velo',
-      visualBadge: 'Interativo · 3 papéis',
+      caderno: '<b>Caneta · Lupa · Chave:</b> <b>{{owner|Data Owner}}</b> (Caneta/Negócio) <b>decide</b> finalidade, acesso e prazo; <b>{{steward|Data Steward}}</b> (Lupa/Qualidade) <b>garante</b> dados limpos e definição única; <b>{{custodian|Data Custodian}}</b> (Chave/TI) <b>implementa</b> tecnicamente no banco (permissões, backup e criptografia).',
+      visualTitle: 'A mesma crise no Velo vista pelos 3 papéis',
+      visualBadge: 'Caneta · Lupa · Chave',
       renderVisual(vb, { rich }) {
         const cases = [
           {
             tab: '1. Pedido de CPF (Marketing)',
             who: [
-              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Diretora de Operações', cls: 'hi',
-                does: '<b>Decide:</b> “Negado para o CPF (viola a {{lgpd|LGPD}}). Autorizo liberar só o <code>customer_id</code> anonimizado, com retenção de 2 anos.”',
-                not: 'Não escreve SQL nem mexe no servidor.' },
-              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Líder Analítico', cls: '',
-                does: '<b>Verifica:</b> confere se a tabela liberada realmente não tem colunas sensíveis escondidas e documenta no catálogo o que cada campo significa.',
-                not: 'Não dá a autorização legal nem configura o servidor.' },
-              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de TI/Dados', cls: '',
-                does: '<b>Executa:</b> cria a view sem CPF, aplica <code>GRANT SELECT</code> só pro grupo de Marketing, liga criptografia e agenda o backup.',
+              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Líder de Negócio (Operações)', cls: 'hi',
+                does: '<b>Decide:</b> “Negado para o CPF (viola a {{lgpd|LGPD}}). Autorizo liberar só o <code>customer_id</code> sem dado pessoal, com retenção de 2 anos.”',
+                not: 'Não escreve SQL, não configura servidor e não sai caçando nulo na tabela.' },
+              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Guardião de Qualidade', cls: '',
+                does: '<b>Verifica:</b> confere se a tabela liberada realmente não vazou colunas sensíveis e documenta cada campo no catálogo oficial.',
+                not: 'Não dá autorização jurídica no lugar do Owner nem administra o servidor.' },
+              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de Dados / TI', cls: '',
+                does: '<b>Implementa:</b> cria a view sem CPF, aplica <code>GRANT SELECT</code> só pro grupo do Marketing, liga criptografia e agenda o backup.',
                 not: 'Não decide se o Marketing pode ou não ver o CPF.' },
             ],
           },
           {
-            tab: '2. Números divergentes no painel',
+            tab: '2. Dois painéis com atraso diferente',
             who: [
-              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Diretora de Operações', cls: '',
-                does: '<b>Chancela a regra de negócio:</b> valida oficialmente que o Velo cobra atraso em dias corridos, não dias úteis.',
-                not: 'Não sai caçando nulos dentro da tabela.' },
-              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Líder Analítico', cls: 'hi',
-                does: '<b>Investiga e padroniza:</b> descobre que Comercial usava dias úteis e Operações dias corridos, encontra 400 datas nulas e publica uma definição única.',
-                not: 'Não administra o cluster do banco de dados.' },
-              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de TI/Dados', cls: '',
-                does: '<b>Mantém a infra íntegra:</b> garante que a carga rodou sem queda, que os logs estão salvos e que o banco suportou a consulta.',
-                not: 'Não inventa a definição comercial de atraso.' },
-            ],
-          },
-          {
-            tab: '3. HiPPO vs. Data-Driven',
-            who: [
-              { role: '{{hippo|Decisão por HiPPO}}', tag: 'Seta invertida', cls: 'bad',
-                does: 'O executivo já decidiu no achismo (“confio na Loja Sul”) e manda o time caçar um recorte de gráfico que confirme a opinião dele.',
-                not: 'O dado vira decoração para hierarquia.' },
-              { role: '{{ddo|Organização Data-Driven}}', tag: 'Evidência na frente', cls: 'ok',
-                does: 'A regra de pausa (>15% de atraso por 3 semanas) vale para qualquer loja, sustentada por cultura, governança e tecnologia.',
-                not: 'Quando o dado contraria a intuição, o plano muda.' },
+              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Líder de Negócio (Operações)', cls: '',
+                does: '<b>Chancela a regra:</b> valida oficialmente que o Velo mede atraso em dias corridos, não dias úteis.',
+                not: 'Não audita manualmente as linhas quebradas no banco.' },
+              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Guardião de Qualidade', cls: 'hi',
+                does: '<b>Investiga e padroniza:</b> descobre que Comercial usava dias úteis e Operações dias corridos, acha 400 datas nulas e publica definição única.',
+                not: 'Não gerencia o cluster nem as chaves de criptografia.' },
+              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de Dados / TI', cls: '',
+                does: '<b>Garante a infra:</b> confirma que a carga rodou sem falha, preserva logs e mantém o banco saudável para as consultas.',
+                not: 'Não inventa a definição comercial do que conta como atraso.' },
             ],
           },
         ];
@@ -402,28 +437,64 @@ window.M8GOLD['comp-1-1'] = {
     },
 
     {
+      id: 'a1-cadeia',
+      kind: 'split',
+      arc: 'Arco 1 · Da Decisão ao Dado',
+      title: 'Da estratégia à tabela: a cadeia de rastreabilidade',
+      prose: [
+        'Com os papéis claros, o próximo passo é transformar a estratégia em algo que o banco de dados consiga medir. Um bom objetivo é sempre <b>específico, verificável e voltado a {{outcome|outcome}}</b> (resultado real de negócio, como reduzir atrasos), e nunca um objetivo vago (“melhorar a logística”) nem um {{output|output}} técnico (“subir 15 tabelas novas”).',
+        'Para conectar estratégia e dado sem pontas soltas, montamos uma <b>cadeia de rastreabilidade</b> em cinco elos. Lida da <b>esquerda para a direita</b> (de cima para baixo ao lado), o objetivo vira uma pergunta analítica, a pergunta vira um {{kpi|KPI}}, o {{kpi|KPI}} exige um {{grao|grão}} específico, e o {{grao|grão}} aponta para as tabelas-fonte.',
+        'Atenção ao elo 4: <b>{{grao|grão}} não é o nome de uma tabela</b> — é a regra exata que diz o que <b>uma única linha</b> da tabela representa (aqui: <i>1 linha = 1 pedido entregue</i>). E lendo a cadeia <b>de volta</b> (de baixo para cima), toda tabela que você limpa precisa justificar sua existência servindo a um {{kpi|KPI}} real.',
+      ],
+      caderno: '<b>Cadeia de rastreabilidade:</b> Objetivo verificável ({{outcome|outcome}}) -> Pergunta analítica -> {{kpi|KPI}} -> <b>{{grao|Grão}}</b> (o que 1 única linha representa, não o nome da tabela) -> Tabelas-fonte. Na volta, nenhuma tabela entra na fila de limpeza se não alimentar um {{kpi|KPI}}.',
+      visualTitle: 'Os 5 elos da cadeia de rastreabilidade no Velo',
+      visualBadge: 'Ida e volta',
+      visualHtml: `
+        <div class="v-flow">
+          <div class="v-step hi"><span class="v-n">1</span><div><div class="v-k">Objetivo verificável ({{outcome|outcome}})</div><div class="v-p">Reduzir entregas fora do {{sla|SLA}} nos vendedores do Velo até recuperar a nota média acima de 4,5.</div></div></div>
+          <div class="v-step hi"><span class="v-n">2</span><div><div class="v-k">Pergunta analítica</div><div class="v-p">Qual percentual de pedidos entregues por cada vendedor passou da data prometida na semana?</div></div></div>
+          <div class="v-step hi"><span class="v-n">3</span><div><div class="v-k">{{kpi|KPI}} (indicador formal)</div><div class="v-p">Taxa semanal de atraso por vendedor (fórmula explícita + unidade + periodicidade).</div></div></div>
+          <div class="v-step hi"><span class="v-n">4</span><div><div class="v-k">{{grao|Grão}} exigido pelo KPI</div><div class="v-p"><b>1 linha = 1 pedido entregue</b> (<code>order_id</code> único). É a “resolução” de cada linha que garante uma conta fiel.</div></div></div>
+          <div class="v-step"><span class="v-n">5</span><div><div class="v-k">Tabelas-fonte (apenas as necessárias)</div><div class="v-p"><code>orders</code> + <code>sellers</code>. Colunas órfãs (como peso da caixa ou cor do banner) não entram no primeiro ciclo.</div></div></div>
+        </div>
+      `,
+    },
+
+    {
       id: 'a1-rastreabilidade-kpi',
       kind: 'split',
       arc: 'Arco 1 · Da Decisão ao Dado',
-      title: 'Cadeia de rastreabilidade e a anatomia de um KPI',
+      title: 'Anatomia de um KPI à prova de erro',
       prose: [
-        'Com os papéis definidos, precisamos impedir outro erro muito comum: escrever objetivos vagos como “melhorar a logística” ou chamar uma coluna bruta como <code>delivered_at</code> de indicador. Também é um erro medir apenas {{output|output}} técnico (como “quantas tabelas subimos esta semana”) em vez de {{outcome|outcome}} de negócio.',
-        'A forma limpa de conectar estratégia e tabela é montar uma <b>cadeia de rastreabilidade</b>. Lida da esquerda para a direita, ela traduz um objetivo verificável em pergunta analítica, depois em um {{kpi|KPI}} formal, depois em um {{grao|grão}} e finalmente nas tabelas de origem. Lida de volta, da direita para a esquerda, ela prova que cada tabela limpa serve a uma decisão real.',
-        'Observe a fórmula do {{kpi|KPI}} ao lado. Um indicador bem especificado sempre carrega três elementos obrigatórios: <b>fórmula explícita</b>, <b>unidade</b> (0% a 100%) e <b>periodicidade</b> (semanal). Repare especialmente no denominador: dividimos pelos pedidos <b>entregues</b> na semana, e não pelos pedidos <i>criados</i>, porque um pedido comprado ontem ainda está em trânsito e derrubaria a taxa artificialmente.',
+        'Dentro da cadeia que acabamos de montar, o elo 3 — o {{kpi|KPI}} — é onde acontecem os erros mais sutis. Muita gente escreve apenas o nome de uma coluna bruta (como <code>delivered_at</code> ou <code>dias_atraso</code>) achando que isso já é um indicador.',
+        'Um {{kpi|KPI}} completo exige exatamente <b>três elementos</b>: (1) <b>fórmula explícita</b>, deixando claro numerador e denominador; (2) <b>unidade</b> (por exemplo, percentual de 0% a 100%, reais ou segundos), que define a escala e deixa imediata a leitura de direção contra o objetivo; e (3) <b>periodicidade</b> (diária, semanal, mensal), alinhada à cadência da decisão.',
+        'Olhe com calma para o denominador da fórmula ao lado: dividimos pelos pedidos <b>entregues</b> na semana, e nunca pelos pedidos <i>criados</i> na semana. Um pedido criado ontem ainda está em transporte e nem teve tempo de atrasar; colocá-lo no denominador derrubaria artificialmente a taxa de atraso.',
       ],
-      caderno: 'Todo <b>{{kpi|KPI}}</b> exige <b>fórmula explícita + unidade + periodicidade</b> e mede {{outcome|outcome}} (resultado), não {{output|output}} (volume técnico) nem coluna bruta. Na cadeia de rastreabilidade: Objetivo -> Pergunta -> {{kpi|KPI}} -> {{grao|Grão}} -> Tabelas.',
-      visualTitle: 'Cadeia de rastreabilidade do Velo',
-      visualBadge: 'Fórmula do KPI',
+      caderno: 'Um bom <b>{{kpi|KPI}}</b> sempre tem 3 elementos: <b>(1) fórmula explícita</b> (cuidado com o denominador!), <b>(2) unidade</b> (escala comparável contra o objetivo, ex. 0–100%, R$, segundos) e <b>(3) periodicidade</b> (cadência da decisão). Coluna bruta nunca é {{kpi|KPI}}.',
+      visualTitle: 'Anatomia do KPI oficial do Velo',
+      visualBadge: '3 elementos',
       visualHtml: `
-        <div class="v-flow" style="margin-bottom:12px">
-          <div class="v-step hi"><span class="v-n">1</span><div><div class="v-k">Objetivo verificável</div><div class="v-p">Reduzir entregas fora do {{sla|SLA}} nos vendedores do Velo até recuperar a nota média acima de 4,5.</div></div></div>
-          <div class="v-step hi"><span class="v-n">2</span><div><div class="v-k">Pergunta analítica</div><div class="v-p">Qual percentual de pedidos entregues por cada vendedor passou da data prometida na semana?</div></div></div>
-          <div class="v-step hi"><span class="v-n">3</span><div><div class="v-k">{{kpi|KPI}} (fórmula, unidade e periodicidade)</div><div class="v-p">Taxa semanal de atraso · percentual de 0% a 100% · calculada toda segunda-feira.</div></div></div>
-        </div>
-        <div class="v-formula">
+        <div class="v-formula" style="margin-bottom:10px">
           <div class="v-k">Fórmula oficial · Taxa semanal de atraso</div>
           $$\\frac{\\text{pedidos entregues após o prazo}}{\\text{total de pedidos entregues na semana}} \\times 100\\%$$
-          <div class="f-cap">Atenção ao denominador: entram apenas pedidos <b>entregues</b> na semana (com <code>delivered_at</code> preenchido), nunca pedidos recém-criados que ainda estão em transporte.</div>
+          <div class="f-cap">Entram apenas pedidos <b>entregues</b> na semana (<code>delivered_at</code> preenchido), nunca pedidos recém-criados ainda em trânsito.</div>
+        </div>
+        <div class="v-grid3">
+          <div class="v-box ok">
+            <span class="v-k">1 · Fórmula</span>
+            <span class="v-t">Numerador ÷ Denominador</span>
+            <span class="v-p">Contagem absoluta sozinha engana na Black Friday; o denominador certo torna semanas comparáveis.</span>
+          </div>
+          <div class="v-box ok">
+            <span class="v-k">2 · Unidade</span>
+            <span class="v-t">Percentual (0% a 100%)</span>
+            <span class="v-p">Escala clara contra a meta (0% ideal, limite {{sla|SLA}} de 5%). Evita misturar dias úteis com horas.</span>
+          </div>
+          <div class="v-box ok">
+            <span class="v-k">3 · Periodicidade</span>
+            <span class="v-t">Semanal (segunda 9h)</span>
+            <span class="v-p">Sincronizada com a cadência em que a Diretora de Operações pausa ou libera vendedores.</span>
+          </div>
         </div>
       `,
     },
