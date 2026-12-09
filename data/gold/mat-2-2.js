@@ -299,7 +299,7 @@ window.M8GOLD['mat-2-2'] = {
           </div>
         </div>
         <div class="v-formula">
-          $$\\text{Cov}(c \\cdot a_1,\\; c \\cdot a_2) = c^2 \\cdot \\text{Cov}(a_1, a_2) \\quad \\xrightarrow{c = 2} \\quad 4 \\cdot \\text{Cov}(a_1, a_2)$$
+          $$\\begin{gathered} \\text{Cov}(c \\cdot a_1,\\; c \\cdot a_2) = c^2 \\cdot \\text{Cov}(a_1, a_2) \\\\[4pt] \\xrightarrow{c = 2} \\quad \\text{Cov}(2a_1,\\; 2a_2) = 4 \\cdot \\text{Cov}(a_1, a_2) \\end{gathered}$$
           <div class="f-cap">A covariância preserva o sinal, mas a magnitude muda com a unidade. Por isso padronizar antes da PCA é obrigatório.</div>
         </div>
       `,
@@ -412,7 +412,7 @@ window.M8GOLD['mat-2-2'] = {
       visualBadge: 'Par inseparável (v_k, lambda_k)',
       visualHtml: `
         <div class="v-formula">
-          $$\\mathbf{\\Sigma}\\mathbf{v}_k = \\lambda_k \\mathbf{v}_k \\qquad \\text{PVE}_k = \\frac{\\lambda_k}{\\sum_{j=1}^{p} \\lambda_j} \\qquad \\text{Acumulada}(k) = \\frac{\\sum_{i=1}^{k} \\lambda_i}{\\sum_{j=1}^{p} \\lambda_j}$$
+          $$\\begin{gathered} \\mathbf{\\Sigma}\\mathbf{v}_k = \\lambda_k \\mathbf{v}_k \\\\[8pt] \\text{PVE}_k = \\frac{\\lambda_k}{\\sum_{j=1}^{p} \\lambda_j} \\qquad \\text{Acumulada}(k) = \\frac{\\sum_{i=1}^{k} \\lambda_i}{\\sum_{j=1}^{p} \\lambda_j} \\end{gathered}$$
           <div class="f-cap">Ordenação decrescente: $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_p \\ge 0$.</div>
         </div>
         <div class="v-grid2">

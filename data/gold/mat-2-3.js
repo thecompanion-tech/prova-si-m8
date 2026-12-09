@@ -446,7 +446,7 @@ window.M8GOLD['mat-2-3'] = {
           const s = scenarios[cur];
           vb.innerHTML = rich(`
             <div class="v-formula">
-              $$\\text{logit}(p) = \\ln\\!\\left(\\frac{p}{1 - p}\\right) = \\beta_0 + \\beta_1 x \\qquad \\hat{p} = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x)}}$$
+              $$\\begin{gathered} \\text{logit}(p) = \\ln\\!\\left(\\frac{p}{1 - p}\\right) = \\beta_0 + \\beta_1 x \\\\[6pt] \\hat{p} = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x)}} \\end{gathered}$$
               <div class="f-cap">Exemplo com filtro de spam: $\\text{logit}(\\hat{p}) = -2{,}12 - 1{,}81 \\cdot x$.</div>
             </div>
             <div class="v-tabs">${scenarios.map((x, i) => `<button type="button" class="v-tab ${i === cur ? 'on' : ''}" data-i="${i}">${x.lbl}</button>`).join('')}</div>
@@ -592,7 +592,7 @@ window.M8GOLD['mat-2-3'] = {
       visualTitle: 'Cálculo de Z e o que o p-valor realmente significa',
       visualBadge: 'Conceito crítico',
       visualHtml: `<div class="v-formula">
-        $$Z = \\frac{\\bar{x} - \\mu_0}{SE_{\\bar{x}}}, \\quad SE_{\\bar{x}} = \\frac{s}{\\sqrt{n}} \\qquad p\\text{-valor} = P(\\text{dados tão ou mais extremos} \\mid H_0 \\text{ verdadeira})$$
+        $$\\begin{gathered} Z = \\frac{\\bar{x} - \\mu_0}{SE_{\\bar{x}}}, \\qquad SE_{\\bar{x}} = \\frac{s}{\\sqrt{n}} \\\\[8pt] p\\text{-valor} = P(\\text{dados tão ou mais extremos} \\mid H_0 \\text{ verdadeira}) \\end{gathered}$$
         <div class="f-cap">Exemplo: $n = 110$, $\\bar{x} = 7{,}42$, $s = 1{,}75$, $\\mu_0 = 7 \\implies SE \\approx 0{,}17$, $Z = 2{,}47$, $p = 0{,}007 &lt; 0{,}05$ (rejeita $H_0$).</div>
       </div>
       <div class="v-grid2">
@@ -689,14 +689,14 @@ window.M8GOLD['mat-2-3'] = {
       visualTitle: 'Mesmo efeito minúsculo (+R$ 0,04) em dois tamanhos de amostra',
       visualBadge: 'Efeito do tamanho n',
       visualHtml: `<table class="v-tbl">
-        <thead><tr><th>Métrica do experimento</th><th class="num">Amostra piloto ($n = 400$)</th><th class="num">Base gigante ($n = 250{.}000$)</th></tr></thead>
+        <thead><tr><th>Métrica do experimento</th><th class="num">Amostra piloto<br>($n = 400$)</th><th class="num">Base gigante<br>($n = 250{.}000$)</th></tr></thead>
         <tbody>
           <tr><td><b>Diferença observada</b> ($\\bar{x} - \\mu_0$)</td><td class="num">+R$ 0,04</td><td class="num">+R$ 0,04</td></tr>
           <tr><td><b>Desvio-padrão</b> ($s$)</td><td class="num">R$ 5,00</td><td class="num">R$ 5,00</td></tr>
           <tr><td><b>Erro padrão</b> ($SE = s/\\sqrt{n}$)</td><td class="num">R$ 0,25</td><td class="num">R$ 0,01</td></tr>
           <tr><td><b>Estatística $Z$</b></td><td class="num">0,16</td><td class="num"><b>4,00</b></td></tr>
-          <tr class="hi"><td><b>p-valor bilateral</b></td><td class="num">0,873 (não rejeita)</td><td class="num"><b>0,00006 (&lt; 0,001)</b></td></tr>
-          <tr class="warn"><td><b>Relevância para o negócio</b></td><td class="num">Irrelevante (+0,03%)</td><td class="num">Continua irrelevante (+0,03%)</td></tr>
+          <tr class="hi"><td><b>p-valor bilateral</b></td><td class="num">0,873<br><span style="font-family:var(--body);font-size:11.5px;color:var(--muted)">(não rejeita)</span></td><td class="num"><b>0,00006</b><br><span style="font-family:var(--body);font-size:11.5px;color:var(--mat)">(&lt; 0,001)</span></td></tr>
+          <tr class="warn"><td><b>Relevância para o negócio</b></td><td style="text-align:right">Irrelevante (+0,03%)</td><td style="text-align:right">Continua irrelevante (+0,03%)</td></tr>
         </tbody>
       </table>
       <div class="v-box hi"><span class="v-k">Regra de ouro</span><span class="v-p">Um $p$-valor minúsculo prova apenas que a amostra grande detectou uma diferença diferente de zero; cabe ao analista checar se a magnitude do efeito paga o custo da ação.</span></div>`,
@@ -782,7 +782,7 @@ window.M8GOLD['mat-2-3'] = {
       visualTitle: 'Fórmulas e leitura das 3 métricas de clusterização',
       visualBadge: 'Validação sem rótulos',
       visualHtml: `<div class="v-formula">
-        $$\\text{WCSS} = \\sum_{j=1}^{k} \\sum_{x_i \\in C_j} \\| x_i - \\mu_j \\|_2^2 \\qquad S = \\frac{1}{N} \\sum_{i=1}^{N} \\frac{b(i) - a(i)}{\\max\\{a(i), b(i)\\}}$$
+        $$\\begin{gathered} \\text{WCSS} = \\sum_{j=1}^{k} \\sum_{x_i \\in C_j} \\| x_i - \\mu_j \\|_2^2 \\\\[8pt] S = \\frac{1}{N} \\sum_{i=1}^{N} \\frac{b(i) - a(i)}{\\max\\{a(i), b(i)\\}} \\end{gathered}$$
         <div class="f-cap">$a(i)$ é a distância média do ponto $i$ aos colegas do mesmo cluster; $b(i)$ é a menor distância média até outro cluster vizinho.</div>
       </div>
       <div class="v-grid2">

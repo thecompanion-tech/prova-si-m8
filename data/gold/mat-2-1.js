@@ -493,7 +493,7 @@ window.M8GOLD['mat-2-1'] = {
       visualBadge: 'Média 0 · Desvio 1',
       visualHtml: `
         <div class="v-formula">
-          $$z = \\frac{x - \\bar{x}}{s} \\qquad \\text{Exemplo: } \\bar{x} = 120,\\; s = 15,\\; x = 90 \\implies z = \\frac{90 - 120}{15} = -2{,}0$$
+          $$\\begin{gathered} z = \\frac{x - \\bar{x}}{s} \\\\[6pt] \\text{Ex.: } \\bar{x} = 120,\\; s = 15,\\; x = 90 \\implies z = \\frac{90 - 120}{15} = -2{,}0 \\end{gathered}$$
           <div class="f-cap">Se $x &lt; \\bar{x}$, então $z &lt; 0$. Se $x &gt; \\bar{x}$, então $z &gt; 0$. Não é restrito a $[0, 1]$.</div>
         </div>
         <div class="v-grid3">

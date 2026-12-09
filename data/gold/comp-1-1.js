@@ -329,44 +329,76 @@ window.M8GOLD['comp-1-1'] = {
       arc: 'Arco 1 · Da Decisão ao Dado',
       title: 'Cultura orientada a evidências e papéis de governança',
       prose: [
-        'Agora imagine o momento da reunião em que você mostra essa curva de 38% de atraso na Loja Sul. Se um diretor sênior bater na mesa dizendo que confia no dono da loja e mandar continuar vendendo sem olhar os números, o Velo não é orientado a dados, mesmo tendo milhões de linhas armazenadas. Na prática corporativa, esse tipo de decisão guiada por hierarquia tem nome: {{hippo|HiPPO}}.',
-        'Uma {{ddo|organização orientada a dados}} sustenta decisões recorrentes em evidências confiáveis, inclusive quando o dado contraria a intuição de quem tem o cargo mais alto. Para que isso funcione no dia a dia, não basta comprar servidores; três pilares precisam andar juntos: cultura de evidências, tecnologia a serviço da decisão e <b>governança com papéis claros</b>.',
-        'Na governança, três figuras dividem a responsabilidade para que nenhum dado fique órfão: o {{owner|Data Owner}} responde pelas decisões de negócio daquele domínio, o {{steward|Data Steward}} cuida da qualidade e das definições no cotidiano, e o {{custodian|Data Custodian}} opera a infraestrutura técnica.',
+        'Agora imagine a reunião em que você mostra essa curva de 38% de atraso na Loja Sul. Se um diretor sênior bater na mesa dizendo que confia no dono da loja e mandar ignorar o gráfico, o Velo não é orientado a dados, mesmo com terabytes armazenados. Na prática, esse hábito de deixar o cargo mandar acima da evidência chama-se {{hippo|HiPPO}}.',
+        'Uma {{ddo|organização orientada a dados}} sustenta decisões recorrentes em evidências confiáveis, apoiada por cultura, tecnologia e <b>governança</b>. Só que falar "governança" no abstrato não ajuda ninguém: imagine que hoje de manhã o Marketing pediu no Slack os CPFs dos clientes que sofreram atraso para mandar um cupom, e ao mesmo tempo dois painéis mostraram números diferentes de atraso. Quem resolve o quê?',
+        'Para nenhum dado ficar órfão, três papéis dividem o trabalho com fronteiras muito nítidas: o {{owner|Data Owner}} tem <b>a caneta</b> (decide regras de negócio e quem pode acessar), o {{steward|Data Steward}} tem <b>a lupa</b> (garante qualidade e que todo mundo usa a mesma definição) e o {{custodian|Data Custodian}} tem <b>a chave do servidor</b> (executa tecnicamente o acesso, backup e criptografia). Clique nas situações ao lado para ver cada um agindo na prática.',
       ],
-      caderno: 'Ser {{ddo|data-driven}} exige vencer o {{hippo|HiPPO}} com três pilares (cultura, governança e tecnologia). Na governança, nunca confunda os 3 papéis: <b>{{owner|Data Owner}}</b> (decisão de negócio e acesso), <b>{{steward|Data Steward}}</b> (qualidade e definições) e <b>{{custodian|Data Custodian}}</b> (infraestrutura, backup e segurança técnica).',
-      visualTitle: 'Quem responde pelo quê na governança do Velo',
-      visualBadge: '3 Papéis',
-      visualHtml: `
-        <div class="v-grid2" style="margin-bottom:10px">
-          <div class="v-box bad">
-            <span class="v-k">Decisão por {{hippo|HiPPO}}</span>
-            <span class="v-t">Hierarquia manda, gráfico obedece</span>
-            <span class="v-p">O gestor decide no achismo e pede ao time para caçar um número que confirme sua escolha pronta.</span>
-          </div>
-          <div class="v-box ok">
-            <span class="v-k">{{ddo|Organização Data-Driven}}</span>
-            <span class="v-t">Evidência guia a decisão recorrente</span>
-            <span class="v-p">A regra de pausa vale para qualquer loja que ultrapassar o limite de atraso, com critérios auditáveis.</span>
-          </div>
-        </div>
-        <div class="v-grid3">
-          <div class="v-box hi">
-            <span class="v-k">Negócio</span>
-            <span class="v-t">{{owner|Data Owner}}</span>
-            <span class="v-p">Diretora de Operações. Define a finalidade do domínio de entregas, aprova acessos e decide prazos de retenção.</span>
-          </div>
-          <div class="v-box hi">
-            <span class="v-k">Qualidade</span>
-            <span class="v-t">{{steward|Data Steward}}</span>
-            <span class="v-p">Líder analítico de logística. Mantém o glossário, monitora nulos e padroniza a regra do que conta como atraso.</span>
-          </div>
-          <div class="v-box hi">
-            <span class="v-k">Infraestrutura</span>
-            <span class="v-t">{{custodian|Data Custodian}}</span>
-            <span class="v-p">Engenharia de dados/TI. Opera bancos, criptografia, backups e aplica tecnicamente as permissões aprovadas pelo Owner.</span>
-          </div>
-        </div>
-      `,
+      caderno: 'Três papéis de governança (pense em <b>Caneta · Lupa · Chave</b>): <b>{{owner|Data Owner}}</b> (Caneta/Negócio) <b>decide</b> quem acessa, pra quê e por quanto tempo; <b>{{steward|Data Steward}}</b> (Lupa/Qualidade) <b>garante</b> dados limpos, sem duplicatas e com definição única; <b>{{custodian|Data Custodian}}</b> (Chave/TI) <b>implementa</b> no banco as permissões, criptografia e backups.',
+      visualTitle: 'Na prática: 3 pessoas resolvendo a mesma crise no Velo',
+      visualBadge: 'Interativo · 3 papéis',
+      renderVisual(vb, { rich }) {
+        const cases = [
+          {
+            tab: '1. Pedido de CPF (Marketing)',
+            who: [
+              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Diretora de Operações', cls: 'hi',
+                does: '<b>Decide:</b> “Negado para o CPF (viola a {{lgpd|LGPD}}). Autorizo liberar só o <code>customer_id</code> anonimizado, com retenção de 2 anos.”',
+                not: 'Não escreve SQL nem mexe no servidor.' },
+              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Líder Analítico', cls: '',
+                does: '<b>Verifica:</b> confere se a tabela liberada realmente não tem colunas sensíveis escondidas e documenta no catálogo o que cada campo significa.',
+                not: 'Não dá a autorização legal nem configura o servidor.' },
+              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de TI/Dados', cls: '',
+                does: '<b>Executa:</b> cria a view sem CPF, aplica <code>GRANT SELECT</code> só pro grupo de Marketing, liga criptografia e agenda o backup.',
+                not: 'Não decide se o Marketing pode ou não ver o CPF.' },
+            ],
+          },
+          {
+            tab: '2. Números divergentes no painel',
+            who: [
+              { role: '{{owner|Data Owner}}', tag: 'A Caneta · Diretora de Operações', cls: '',
+                does: '<b>Chancela a regra de negócio:</b> valida oficialmente que o Velo cobra atraso em dias corridos, não dias úteis.',
+                not: 'Não sai caçando nulos dentro da tabela.' },
+              { role: '{{steward|Data Steward}}', tag: 'A Lupa · Líder Analítico', cls: 'hi',
+                does: '<b>Investiga e padroniza:</b> descobre que Comercial usava dias úteis e Operações dias corridos, encontra 400 datas nulas e publica uma definição única.',
+                not: 'Não administra o cluster do banco de dados.' },
+              { role: '{{custodian|Data Custodian}}', tag: 'A Chave · Engenheiro de TI/Dados', cls: '',
+                does: '<b>Mantém a infra íntegra:</b> garante que a carga rodou sem queda, que os logs estão salvos e que o banco suportou a consulta.',
+                not: 'Não inventa a definição comercial de atraso.' },
+            ],
+          },
+          {
+            tab: '3. HiPPO vs. Data-Driven',
+            who: [
+              { role: '{{hippo|Decisão por HiPPO}}', tag: 'Seta invertida', cls: 'bad',
+                does: 'O executivo já decidiu no achismo (“confio na Loja Sul”) e manda o time caçar um recorte de gráfico que confirme a opinião dele.',
+                not: 'O dado vira decoração para hierarquia.' },
+              { role: '{{ddo|Organização Data-Driven}}', tag: 'Evidência na frente', cls: 'ok',
+                does: 'A regra de pausa (>15% de atraso por 3 semanas) vale para qualquer loja, sustentada por cultura, governança e tecnologia.',
+                not: 'Quando o dado contraria a intuição, o plano muda.' },
+            ],
+          },
+        ];
+        let active = 0;
+        function paint() {
+          const cur = cases[active];
+          vb.innerHTML = rich(`
+            <div class="v-tabs">
+              ${cases.map((c, i) => `<button type="button" class="v-tab ${i === active ? 'on' : ''}" data-i="${i}">${c.tab}</button>`).join('')}
+            </div>
+            <div class="v-flow" style="margin-top:10px">
+              ${cur.who.map(w => `
+                <div class="v-box ${w.cls}">
+                  <span class="v-k">${w.tag}</span>
+                  <span class="v-t">${w.role}</span>
+                  <span class="v-p">${w.does}</span>
+                  <span class="v-p" style="color:var(--muted);font-size:12px"><b>O que NÃO faz:</b> ${w.not}</span>
+                </div>`).join('')}
+            </div>
+          `);
+          vb.querySelectorAll('.v-tab').forEach(b => b.addEventListener('click', () => { active = +b.dataset.i; paint(); }));
+        }
+        paint();
+      },
     },
 
     {
@@ -389,8 +421,8 @@ window.M8GOLD['comp-1-1'] = {
           <div class="v-step hi"><span class="v-n">3</span><div><div class="v-k">{{kpi|KPI}} (fórmula, unidade e periodicidade)</div><div class="v-p">Taxa semanal de atraso · percentual de 0% a 100% · calculada toda segunda-feira.</div></div></div>
         </div>
         <div class="v-formula">
-          <div class="v-k">Fórmula oficial da taxa semanal de atraso</div>
-          $$\\text{Taxa semanal de atraso} = \\frac{\\text{pedidos entregues após o prazo}}{\\text{total de pedidos entregues na semana}} \\times 100\\%$$
+          <div class="v-k">Fórmula oficial · Taxa semanal de atraso</div>
+          $$\\frac{\\text{pedidos entregues após o prazo}}{\\text{total de pedidos entregues na semana}} \\times 100\\%$$
           <div class="f-cap">Atenção ao denominador: entram apenas pedidos <b>entregues</b> na semana (com <code>delivered_at</code> preenchido), nunca pedidos recém-criados que ainda estão em transporte.</div>
         </div>
       `,
