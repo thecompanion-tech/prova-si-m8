@@ -30,9 +30,9 @@ window.M8.CATALOG = {
       summary: 'Do dado bruto ao produto de dados: ciclo de vida, OLTP/OLAP, ETL/ELT, Medalhão, Star Schema, Cubos OLAP, DAGs e testes automatizados.',
       lessons: [
         { id: 'comp-1-1', code: '1.1', cinemaUrl: 'study.html?id=comp-1-1', cinemaStore: 'm8-study-comp-1-1', studyMode: true, title: 'Organização Data-Driven, Ciclo de Vida & OLTP vs. OLAP', examRefs: ['Q1', 'Q2'], estimatedMin: 18 },
-        { id: 'comp-1-2', code: '1.2', cinemaUrl: 'cinema-1-2.html', title: 'Do Object Storage ao Lakehouse: ETL vs. ELT e Arquitetura Medalhão', examRefs: ['Q3', 'Q4', 'Q21a'], estimatedMin: 22 },
-        { id: 'comp-1-3', code: '1.3', cinemaUrl: 'cinema-1-3.html', title: 'Modelagem Dimensional (Star Schema) & Cubos OLAP', examRefs: ['Q5', 'Q6', 'Q21b'], estimatedMin: 20 },
-        { id: 'comp-1-4', code: '1.4', cinemaUrl: 'cinema-1-4.html', title: 'Orquestração com DAGs, DataApp em Camadas, ATAM & pytest', examRefs: ['Q7', 'Q8'], estimatedMin: 18 },
+        { id: 'comp-1-2', code: '1.2', cinemaUrl: 'study.html?id=comp-1-2', cinemaStore: 'm8-study-comp-1-2', studyMode: true, title: 'Do Object Storage ao Lakehouse: ETL vs. ELT e Arquitetura Medalhão', examRefs: ['Q3', 'Q4', 'Q21a'], estimatedMin: 20 },
+        { id: 'comp-1-3', code: '1.3', cinemaUrl: 'study.html?id=comp-1-3', cinemaStore: 'm8-study-comp-1-3', studyMode: true, title: 'Modelagem Dimensional (Star Schema) & Cubos OLAP', examRefs: ['Q5', 'Q6', 'Q21b'], estimatedMin: 20 },
+        { id: 'comp-1-4', code: '1.4', cinemaUrl: 'study.html?id=comp-1-4', cinemaStore: 'm8-study-comp-1-4', studyMode: true, title: 'Orquestração com DAGs, DataApp em Camadas, ATAM & pytest', examRefs: ['Q7', 'Q8'], estimatedMin: 18 },
       ],
     },
     {

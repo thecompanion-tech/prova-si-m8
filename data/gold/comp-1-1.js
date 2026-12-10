@@ -10,7 +10,7 @@ window.M8GOLD['comp-1-1'] = {
   axisLabel: 'Computação',
   code: '1.1',
   title: 'Organização Data-Driven, Ciclo de Vida & OLTP vs. OLAP',
-  nextUrl: 'cinema-1-2.html',
+  nextUrl: 'study.html?id=comp-1-2',
   nextLabel: 'Lição 1.2 · ETL, Formatos & Medalhão',
 
   terms: {
