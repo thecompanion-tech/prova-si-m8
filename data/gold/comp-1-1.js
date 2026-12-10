@@ -889,23 +889,59 @@ window.M8GOLD['comp-1-1'] = {
       title: 'O checkout travado na segunda-feira às 9h',
       heading: 'Por que o checkout do Velo trava toda segunda-feira às 9h?',
       prose: [
-        'O {{kpi|KPI}} semanal de atrasos ficou pronto e os dados foram auditados. Na pressa de colocar o painel no ar antes da reunião de resultados, alguém conectou a ferramenta de gráficos diretamente no banco de produção do Velo.',
-        'Na segunda-feira às 9h00, três gerentes abriram o painel comparando atrasos e faturamento dos últimos três anos. No mesmo minuto, o checkout do site congelou: compradores tentando finalizar o pagamento receberam erro de tempo limite e abandonaram o carrinho.',
-        'O que aconteceu não foi azar de servidor. O Velo colocou dois mundos opostos disputando o mesmo motor: o banco transacional ({{oltp|OLTP}}), construído como o caixa rápido da loja para milhares de compras simultâneas, foi obrigado a responder consultas analíticas ({{olap|OLAP}}) que varrem anos de histórico com agrupamentos e {{join|JOIN}}s pesados.',
+        'O {{kpi|KPI}} semanal de atrasos ficou pronto e os dados foram auditados. Na pressa de colocar o painel no ar antes da reunião de resultados, alguém conectou a ferramenta de gráficos diretamente no banco de produção do Velo (um <b>PostgreSQL</b> que segura o site).',
+        'Na segunda-feira às 9h00, três gerentes abriram o painel comparando atrasos e faturamento dos últimos três anos. No mesmo minuto, o checkout congelou: compradores tentando pagar receberam erro de tempo limite e abandonaram o carrinho.',
+        'O Velo colocou dois mundos opostos disputando o mesmo motor: o banco operacional ({{oltp|OLTP}}, como PostgreSQL ou MySQL — não um cache em memória como Redis, que serve só de apoio para sessão/cache), feito para transações confiáveis em milissegundos, foi obrigado a responder consultas analíticas ({{olap|OLAP}}) que varrem anos de histórico. Na arquitetura correta, os dados nascem no {{oltp|OLTP}} e são <b>copiados em lote ({{batch|batch}}) para alimentar o {{olap|OLAP}}</b>, mantendo os dois motores separados.',
       ],
-      visualTitle: 'Colisão de cargas no mesmo banco · Segunda-feira, 09h00',
-      visualBadge: 'OLTP vs. OLAP',
+      visualTitle: 'Colisão no mesmo banco vs. fluxo separado (OLTP -> OLAP)',
+      visualBadge: 'OLTP alimenta OLAP',
       visualHtml: `
         <div class="v-grid2">
           <div class="v-box hi">
-            <span class="v-k">Operação · {{oltp|OLTP}} (Caixa do Velo)</span>
-            <span class="v-t">1.400 compras/minuto · 1 pedido por vez</span>
-            <span class="v-p">Precisa inserir o pedido, baixar estoque e aprovar o pagamento em milissegundos com garantias {{acid|ACID}}.</span>
+            <span class="v-k">Operação · {{oltp|OLTP}} (ex.: PostgreSQL, MySQL)</span>
+            <span class="v-t">1.400 compras/minuto · fonte da verdade</span>
+            <span class="v-p">Grava cada pedido, baixa estoque e aprova pagamento em milissegundos com garantias {{acid|ACID}} em disco. <i>(Redis fica apenas como cache auxiliar, não substitui o OLTP.)</i></span>
           </div>
+          <div class="v-box ok">
+            <span class="v-k">Análise · {{olap|OLAP}} (ex.: ClickHouse, BigQuery)</span>
+            <span class="v-t">Recebe cópias {{batch|batch}} do OLTP</span>
+            <span class="v-p">Pipelines periódicos copiam e limpam os dados do {{oltp|OLTP}} para o {{olap|OLAP}}, onde relatórios de 3 anos rodam sem nunca travar o checkout.</span>
+          </div>
+        </div>
+      `,
+    },
+
+    {
+      id: 'a3-acid-3fn',
+      kind: 'split',
+      arc: 'Arco 3 · OLTP vs. OLAP, Data Warehouse & Data Mart',
+      title: 'Na prática: o que são Atomicidade (ACID) e Normalização (3FN)',
+      prose: [
+        'Para entender por que o {{oltp|OLTP}} precisa de um banco relacional como PostgreSQL e não de um cache simples, vale abrir duas palavras que sempre aparecem juntas dele: <b>Atomicidade</b> (o “A” de {{acid|ACID}}) e <b>Normalização ({{fn3|3FN}})</b>.',
+        '<b>Atomicidade na prática</b> significa <b>tudo ou nada</b> dentro de uma transação. Ao fechar uma compra no Velo, o banco faz três passos juntos: cobra o pagamento, reduz 1 unidade do estoque e cria o pedido <code>#84920</code>. Se o servidor cair no meio do passo 2, o banco executa <code>ROLLBACK</code> e desfaz o passo 1 automaticamente — o cliente nunca fica cobrado sem pedido.',
+        'Já <b>normalizar em {{fn3|3FN}}</b> significa <b>não repetir o mesmo dado em mil lugares</b>: cada entidade mora em uma tabela própria ligada por ID. Em vez de repetir o endereço da Loja Sul em 50 mil linhas de pedidos, você guarda só <code>seller_id = 42</code> em <code>pedidos</code> e o endereço uma única vez em <code>vendedores</code>. Mudou o endereço? Você edita <b>1 linha</b> em milissegundos, sem risco de contradição — mas paga o preço de fazer vários {{join|JOIN}}s na hora de ler relatórios.',
+      ],
+      caderno: '<b>Atomicidade ({{acid|ACID}}):</b> transação “tudo ou nada” (se um passo falha, <code>ROLLBACK</code> desfaz os anteriores). <b>Normalização ({{fn3|3FN}}):</b> cada entidade em sua tabela ligada por ID (sem repetir dados; acelera <code>UPDATE</code> em 1 linha, mas exige mais {{join|JOIN}}s em relatórios).',
+      visualTitle: 'Por dentro do OLTP: Atomicidade e 3FN na prática',
+      visualBadge: 'ACID & 3FN',
+      visualHtml: `
+        <div class="v-flow" style="margin-bottom:10px">
+          <div class="v-box ok">
+            <span class="v-k">Atomicidade ({{acid|ACID}}) · Tudo ou nada</span>
+            <span class="v-t"><code>BEGIN</code> -> 1. Cobra R$ 200 -> 2. Baixa estoque -> 3. Cria pedido -> <code>COMMIT</code></span>
+            <span class="v-p">Se o passo 2 falhar (estoque zerou ou queda de energia), o banco dispara <code>ROLLBACK</code>: desfaz o passo 1 automaticamente. Nunca sobra metade de uma compra.</span>
+          </div>
+        </div>
+        <div class="v-grid2">
           <div class="v-box bad">
-            <span class="v-k">Relatório · {{olap|OLAP}} no lugar errado</span>
-            <span class="v-t">Varredura de 3 anos · 99.433 pedidos + itens</span>
-            <span class="v-p">Segura CPU, disco e bloqueios de leitura por vários segundos, formando fila no checkout e derrubando vendas.</span>
+            <span class="v-k">Sem normalizar (dado repetido)</span>
+            <span class="v-t">Endereço repetido em 50.000 pedidos</span>
+            <span class="v-p">Se a Loja Sul mudar de rua, é preciso dar <code>UPDATE</code> em 50.000 linhas; se falhar em uma, o banco fica inconsistente.</span>
+          </div>
+          <div class="v-box ok">
+            <span class="v-k">Normalizado ({{fn3|3FN}})</span>
+            <span class="v-t"><code>pedidos.seller_id = 42</code> -> <code>vendedores</code></span>
+            <span class="v-p">O endereço mora em <b>1 única linha</b> da tabela <code>vendedores</code>. Escrita instantânea e sem contradição; relatórios usam {{join|JOIN}}.</span>
           </div>
         </div>
       `,
@@ -917,12 +953,12 @@ window.M8GOLD['comp-1-1'] = {
       arc: 'Arco 3 · OLTP vs. OLAP, Data Warehouse & Data Mart',
       title: 'Disco em linhas (OLTP) vs. disco em colunas (OLAP)',
       prose: [
-        'A diferença entre {{oltp|OLTP}} e {{olap|OLAP}} não está só em separar servidores: os dois armazenam os bytes no disco de jeitos opostos. Um banco {{oltp|OLTP}} grava os dados <b>orientados a linhas</b> e modelados em alta normalização, como a {{fn3|3FN}}, para evitar redundância ao atualizar um endereço ou aprovar um pagamento com garantias {{acid|ACID}} em milissegundos.',
-        'Já um banco {{olap|OLAP}} trabalha com esquemas dimensionais desnormalizados e armazenamento <b>orientado a colunas</b>. Imagine a tabela de pedidos do Velo com <b>30 colunas</b>. Quando o painel calcula a média de atraso por estado, ele precisa apenas de <b>2 colunas</b> (<code>customer_state</code> e <code>dias_atraso</code>).',
-        'No disco orientado a linhas, o motor precisa ler todas as 30 colunas de cada registro para descartar 28 na memória. No disco colunar, ele lê apenas as 2 colunas pedidas, o que representa apenas <b>6,7% do volume do disco</b>, além de alcançar compressão muito superior porque valores semelhantes (como siglas de estados repetidas) ficam gravados lado a lado.',
+        'Além de {{acid|ACID}} e {{fn3|3FN}}, existe uma diferença física decisiva: <b>a ordem em que os bytes são gravados no disco</b>. Pense no disco como uma fita linear de uma única dimensão onde os valores vão sendo escritos um atrás do outro (não é um esquema visual em “2 dimensões”).',
+        'O banco {{oltp|OLTP}} é <b>orientado a linhas</b>: grava um pedido inteiro grudado na fita (<code>[#1, SP, 100] [#2, RJ, 250]</code>). Isso torna instantâneo ler ou alterar um único pedido inteiro. Porém, se a tabela tem <b>30 colunas</b> e um relatório pede só <code>estado</code> e <code>atraso</code>, o disco é obrigado a ler todas as 30 colunas de cada linha para pescar apenas 2.',
+        'Já o banco {{olap|OLAP}} é <b>orientado a colunas</b>: grava uma coluna inteira grudada depois da outra (<code>[#1, #2, #3] [SP, RJ, SP] [100, 250, 80]</code>). Para calcular atraso por estado, o motor pula direto para os 2 blocos necessários — lendo apenas <b>6,7% do disco (2 de 30 colunas)</b> — e comprime muito melhor valores repetidos lado a lado. Em compensação, alterar 1 pedido isolado exigiria mexer em 30 blocos separados, por isso o {{olap|OLAP}} recebe cargas em lote ({{batch|batch}}) vindas do {{oltp|OLTP}}.',
       ],
-      caderno: '<b>{{oltp|OLTP}}</b> = operação diária, disco <b>por linha</b>, {{fn3|3FN}}, {{acid|ACID}}, milissegundos, muitas escritas curtas. <b>{{olap|OLAP}}</b> = decisão histórica, disco <b>por coluna</b>, modelo dimensional, cargas {{batch|batch}} e leituras massivas (ler 2 de 30 colunas = apenas 6,7% do disco + alta compressão).',
-      visualTitle: 'Como o disco trabalha em OLTP vs. OLAP',
+      caderno: '<b>Orientado a linhas ({{oltp|OLTP}}):</b> bytes de cada registro ficam juntos na fita (<code>[#1, SP, 100]</code>) -> ótimo para <code>INSERT/UPDATE</code> de 1 pedido. <b>Orientado a colunas ({{olap|OLAP}}):</b> bytes de cada coluna ficam juntos (<code>[SP, RJ, SP]</code>) -> lê só 2/30 colunas (6,7%) e comprime muito melhor em <code>GROUP BY</code>.',
+      visualTitle: 'Como os bytes ficam na fita do disco (1D)',
       visualBadge: 'Interativo',
       renderVisual(vb, { rich }) {
         let mode = 'olap';
@@ -931,22 +967,24 @@ window.M8GOLD['comp-1-1'] = {
           vb.innerHTML = rich(`
             <div class="v-tabs">
               <button type="button" class="v-tab ${isOlap ? 'on' : ''}" data-m="olap">Consulta {{bi|BI}}: atraso por estado (2 de 30 colunas)</button>
-              <button type="button" class="v-tab ${!isOlap ? 'on' : ''}" data-m="oltp">Checkout: INSERT 1 novo pedido (30 colunas)</button>
+              <button type="button" class="v-tab ${!isOlap ? 'on' : ''}" data-m="oltp">Checkout: INSERT / UPDATE de 1 pedido</button>
             </div>
             <div class="v-grid2" style="margin-top:10px">
               <div class="v-box ${isOlap ? 'bad' : 'ok'}">
-                <span class="v-k">{{oltp|OLTP}} · Orientado a Linhas ({{fn3|3FN}})</span>
+                <span class="v-k">{{oltp|OLTP}} · Fita orientada a linhas</span>
+                <div class="v-p" style="font-family:var(--mono);font-size:11.5px;margin:2px 0"><code>[#1, SP, 100]</code> <code>[#2, RJ, 250]</code> <code>[#3, SP, 80]</code></div>
                 <span class="v-t">${isOlap ? 'Lê 100% do disco (30/30 colunas)' : 'Grava 1 bloco contínuo (ms)'}</span>
                 <span class="v-p">${isOlap
-                  ? 'Para ler estado e atraso, atravessa todos os 30 campos de cada linha e ainda paga dezenas de {{join|JOIN}}s da {{fn3|3FN}}.'
-                  : 'Todos os campos do novo pedido #99434 vão juntos num único bloco em disco com transação {{acid|ACID}} instantânea.'}</span>
+                  ? 'Para somar por estado, precisa atravessar as outras 28 colunas inúteis de cada linha.'
+                  : 'Todos os campos do pedido #99434 vão juntos num único trecho da fita com transação {{acid|ACID}}.'}</span>
               </div>
               <div class="v-box ${isOlap ? 'ok' : 'bad'}">
-                <span class="v-k">{{olap|OLAP}} · Orientado a Colunas (Dimensional)</span>
-                <span class="v-t">${isOlap ? 'Lê 6,7% do disco (2/30 colunas)' : 'Escrita unitária cara (prefere {{batch|batch}})'}</span>
+                <span class="v-k">{{olap|OLAP}} · Fita orientada a colunas</span>
+                <div class="v-p" style="font-family:var(--mono);font-size:11.5px;margin:2px 0"><code>[#1,#2,#3]</code> <code>[SP,RJ,SP]</code> <code>[100,250,80]</code></div>
+                <span class="v-t">${isOlap ? 'Lê 6,7% do disco (2/30 colunas)' : 'Escrita unitária cara (usa {{batch|batch}})'}</span>
                 <span class="v-p">${isOlap
-                  ? 'Lê apenas os blocos de <code>customer_state</code> e <code>dias_atraso</code>, altamente comprimidos e processados em vetores.'
-                  : 'Inserir ou alterar 1 linha solta exige tocar 30 arquivos colunares diferentes; por isso recebe cargas periódicas em lote.'}</span>
+                  ? 'Pula direto só pros blocos de <code>estado</code> e <code>valor</code>, altamente comprimidos lado a lado.'
+                  : 'Alterar 1 pedido isolado exigiria tocar 30 blocos diferentes na fita; por isso recebe cargas em lote do OLTP.'}</span>
               </div>
             </div>
             <table class="v-tbl" style="margin-top:10px">
@@ -955,7 +993,7 @@ window.M8GOLD['comp-1-1'] = {
                 <tr><td><b>Carga típica</b></td><td>Muitos <code>INSERT/UPDATE</code> curtos</td><td><code>SELECT</code> com <code>GROUP BY</code> e histórico</td></tr>
                 <tr><td><b>Modelagem</b></td><td>Normalizada ({{fn3|3FN}})</td><td>Desnormalizada / Dimensional</td></tr>
                 <tr><td><b>Latência e foco</b></td><td>Milissegundos · {{acid|ACID}} e concorrência</td><td>Segundos · throughput de leitura</td></tr>
-                <tr><td><b>Exemplos</b></td><td>PostgreSQL, MySQL, Oracle</td><td>ClickHouse, BigQuery, Redshift, DuckDB</td></tr>
+                <tr><td><b>Exemplos</b></td><td>PostgreSQL, MySQL, Oracle <i>(Redis = cache)</i></td><td>ClickHouse, BigQuery, Redshift, DuckDB</td></tr>
               </tbody>
             </table>
           `);
